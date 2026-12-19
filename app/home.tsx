@@ -1,72 +1,100 @@
 import Image from "next/image";
-import Link from "next/link";
 import "./home.css";
-import bannerText from "../public/collage/ChatGPT Image Jul 29, 2026, 02_57_02 PM-Photoroom.png";
-import headshot from "../public/Bex photos/headshot transparent background.png";
-import FeaturedVideo from "./featured-video";
+import portrait from "../public/Bex photos/hero-portrait.webp";
+import headline from "../public/collage/home-headline.webp";
+import zebraTexture from "../public/New Assets/individual-assets/image5.jpeg";
+import denimTexture from "../public/New Assets/individual-assets/image6.png";
+import youthTexture from "../public/New Assets/individual-assets/image7.png";
+import leopardTexture from "../public/New Assets/individual-assets/image8.png";
+import promsLogo from "../public/New Assets/individual-assets/image9.png";
+import isclLogo from "../public/New Assets/individual-assets/image10.png";
+import youthLogo from "../public/New Assets/individual-assets/image11.png";
+import northernLiveLogo from "../public/New Assets/individual-assets/image12.png";
+import theatreFrame from "../public/Backgrounds/background-frame-4k.webp";
 import FeaturedReleases from "./featured-releases";
-import { getEpkPdf } from "@/lib/admin/content";
+import FeaturedVideo from "./featured-video";
+import HomeAccolades from "./home-accolades";
 import SiteNav from "./site-nav";
 
-export default async function HomeView() {
-  const epkPdf = await getEpkPdf();
+const accolades = [
+  {
+    className: "home__accolade--northern",
+    texture: zebraTexture,
+    logo: northernLiveLogo,
+    alt: "Northern Live",
+  },
+  {
+    className: "home__accolade--youth",
+    texture: youthTexture,
+    logo: youthLogo,
+    alt: "Youth Music Awards 2025",
+  },
+  {
+    className: "home__accolade--iscl",
+    texture: denimTexture,
+    logo: isclLogo,
+    alt: "International Songwriting Competition 2025 finalist",
+  },
+  {
+    className: "home__accolade--proms",
+    texture: leopardTexture,
+    logo: promsLogo,
+    alt: "BBC Proms",
+  },
+];
 
+export default function HomeView() {
   return (
     <main className="home">
-      <div className="home__bg home__bg--paper" aria-hidden="true" />
-      <div className="home__bg home__bg--hero" aria-hidden="true" />
-
-      <div className="home__masthead">
-        <div className="home__masthead-inner">
+      <section className="home__hero" aria-labelledby="home-title">
+        <header className="home__masthead">
           <SiteNav />
-        </div>
-      </div>
+        </header>
 
-      <section className="home__hero">
-        <div className="home__inner">
-          <h1 className="home__sr-only">Rivkala</h1>
-
-          <div className="home__hero-copy">
+        <div className="home__hero-copy">
+          <h1 id="home-title" className="home__headline">
             <Image
-              className="home__headline-image"
-              src={bannerText}
-              alt="Showgirl, singer and storyteller"
+              src={headline}
+              alt="Showgirl, Singer and Storyteller…"
+              sizes="(min-width: 70rem) min(33.6vw, 34.4rem), (min-width: 48rem) min(38.4vw, 27.2rem), min(73.6vw, 20rem)"
               loading="eager"
-              sizes="(max-width: 640px) 92vw, (max-width: 900px) 78vw, 36rem"
             />
-            <nav className="home__actions" aria-label="Featured actions">
-              <Link className="home__cta home__cta--red home__cta--play" href="/music">
-                <span>Listen</span>
-              </Link>
-              <Link className="home__cta home__cta--dark home__cta--play" href="/videos">
-                <span>Watch</span>
-              </Link>
-              <a
-                className="home__cta home__cta--paper home__cta--download"
-                href={epkPdf.href}
-                download={epkPdf.downloadName}
-              >
-                <span>Download EPK</span>
-              </a>
-            </nav>
-          </div>
-
-          <div className="home__portrait" aria-hidden="true">
-            <Image
-              className="home__portrait-image"
-              src={headshot}
-              alt=""
-              preload
-              sizes="(max-width: 360px) 14rem, (max-width: 640px) 17rem, (max-width: 900px) 45vw, 26rem"
-            />
-          </div>
+          </h1>
         </div>
+
+        <div className="home__portrait-collage" aria-hidden="true">
+          <Image
+            className="home__portrait-image"
+            src={portrait}
+            alt=""
+            fetchPriority="high"
+            sizes="(min-width: 70rem) clamp(33.6rem, 42.24vw, 50.7rem), (min-width: 48rem) min(54vw, 33.6rem), min(91.2vw, 28.8rem)"
+          />
+        </div>
+
+        <HomeAccolades>
+          {accolades.map(({ className, texture, logo, alt }) => (
+            <div className={`home__accolade ${className}`} key={alt}>
+              <Image className="home__accolade-texture" src={texture} alt="" fill sizes="(min-width: 48rem) 15vw, min(28vw, 9rem)" />
+              <Image className="home__accolade-logo" src={logo} alt={alt} sizes="(min-width: 48rem) 17vw, min(31vw, 10.1rem)" />
+            </div>
+          ))}
+        </HomeAccolades>
       </section>
 
-      <section className="home__paper">
-        <FeaturedReleases enableCollageParallax />
+      <div className="home__paper">
+        <div className="home__music">
+          <div className="home__theatre-frame" aria-hidden="true">
+            {["top", "middle", "bottom"].map((part) => (
+              <div className={`home__theatre-part home__theatre-part--${part}`} key={part}>
+                <Image src={theatreFrame} alt="" sizes="100vw" />
+              </div>
+            ))}
+          </div>
+          <FeaturedReleases enableCollageParallax />
+        </div>
         <FeaturedVideo />
-      </section>
+      </div>
     </main>
   );
 }

@@ -46,6 +46,7 @@ body.site-nav-drawer-open {
 
 .site-nav__brand {
   position: relative;
+  inset-inline-start: 0.5rem;
   order: 1;
   display: inline-flex;
   width: clamp(7.77rem, 15.96vw, 11.34rem);
@@ -60,23 +61,16 @@ body.site-nav-drawer-open {
   text-decoration: none;
 }
 
-.site-nav__brand::before {
-  content: "";
+.site-nav__logo {
   position: absolute;
   inset: 0;
-  background: url("/collage/Music-Rag-Nav-Bar.png") center / 100% 100% no-repeat;
-  transform: scaleX(-1);
-  filter: drop-shadow(0 0.35rem 0.35rem rgba(0, 0, 0, 0.15));
-  pointer-events: none;
-}
-
-.site-nav__logo {
-  position: relative;
   z-index: 1;
   display: block;
-  width: 77%;
-  height: auto;
-  filter: brightness(0) contrast(1.15);
+  width: 100%;
+  height: 100%;
+  margin: auto;
+  object-fit: contain;
+  object-position: left top;
 }
 
 .site-nav__list {
@@ -191,34 +185,58 @@ body.site-nav-drawer-open {
   pointer-events: none;
 }
 
-.site-nav__link[href="/music"] {
-  aspect-ratio: 1125 / 557;
+.site-nav__link--paper {
+  --paper-ratio: 2.3;
+  aspect-ratio: var(--paper-ratio);
+  color: #f2d9a0;
+  font-family: var(--font-tenor-sans), Arial, sans-serif;
+  font-size: clamp(0.84rem, 1.2vw, 1.06rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
 }
 
-.site-nav__link[href="/videos"] {
-  aspect-ratio: 1061 / 408;
+.site-nav__link--paper[href="/videos"] {
+  --paper-ratio: 2.35;
 }
 
-.site-nav__link[href="/live"] {
-  aspect-ratio: 1313 / 553;
+.site-nav__link--paper[href="/live"] {
+  --paper-ratio: 2.05;
+  color: #011e34;
 }
 
-.site-nav__link[href="/epk"] {
+.site-nav__link--paper[href="/bio"] {
+  --paper-ratio: 2.35;
+}
+
+.site-nav__link--paper[href="/shop"] {
+  --paper-ratio: 2.2;
+}
+
+.site-nav__link--paper[href="/contact"] {
+  --paper-ratio: 2.65;
+}
+
+.site-nav__link--epk {
   aspect-ratio: 885 / 356;
 }
 
-.site-nav__link[href="/shop"] {
-  aspect-ratio: 1236 / 485;
+.site-nav__link--paper .site-nav__rag {
+  object-fit: fill;
 }
 
-.site-nav__link[href="/contact"] {
-  aspect-ratio: 912 / 345;
+.site-nav__link--paper .site-nav__label {
+  margin: 0;
+  text-shadow: none;
 }
 
-.site-nav__link[href="/bio"] {
-  height: clamp(3.24rem, 4.61vw, 4.13rem);
-  aspect-ratio: 1058 / 575;
-  margin-top: -0.55rem;
+.site-nav__link--paper .site-nav__indicator {
+  opacity: 0;
+}
+
+.site-nav__link--paper[aria-current="page"] .site-nav__indicator {
+  bottom: 17%;
+  background: currentColor;
+  opacity: 1;
 }
 
 .site-nav__label {
@@ -226,14 +244,6 @@ body.site-nav-drawer-open {
   z-index: 1;
   margin: 0 0 0.22rem 0.18em;
   text-shadow: 0 0.05rem 0 rgba(255, 255, 255, 0.28);
-}
-
-.site-nav__link--light {
-  color: #fff3dc;
-}
-
-.site-nav__link--light .site-nav__label {
-  text-shadow: 0 0.08rem 0.08rem rgba(46, 10, 17, 0.32);
 }
 
 .site-nav__indicator {
@@ -357,12 +367,11 @@ body.site-nav-drawer-open {
   border: 0;
 }
 
-@media (max-width: 900px) {
+@media (width < 70rem) {
   .section-page__header {
     width: 100%;
     padding: clamp(1rem, 2vw, 1.4rem) clamp(1.25rem, 4vw, 2.25rem) 0;
   }
-
   .site-nav {
     align-items: flex-start;
     justify-content: space-between;
@@ -374,10 +383,6 @@ body.site-nav-drawer-open {
     height: auto;
     aspect-ratio: 3.78 / 1;
     margin-top: 0.5rem;
-  }
-
-  .site-nav__brand::before {
-    display: block;
   }
 
   .site-nav__list {
@@ -474,11 +479,6 @@ body.site-nav-drawer-open {
     margin-left: auto;
   }
 
-  .site-nav__logo {
-    width: 77%;
-    filter: brightness(0) contrast(1.15);
-  }
-
   .site-nav__item {
     width: 100%;
   }
@@ -492,99 +492,6 @@ body.site-nav-drawer-open {
     padding: 0.88rem 0.25rem 0.78rem;
     font-size: 0.96rem;
     letter-spacing: 0.2em;
-  }
-
-  .site-nav__link[href="/videos"] {
-    position: relative;
-    display: block;
-    min-height: clamp(4.25rem, 13vw, 5.7rem);
-    padding: 0;
-    background-image: url("/collage/video-sticker.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    color: transparent;
-    text-shadow: none;
-    aspect-ratio: 1680 / 558;
-  }
-
-  .site-nav__link[href="/videos"] > span:first-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .site-nav__link[href="/videos"] .site-nav__indicator {
-    display: none;
-  }
-
-  .site-nav__link[href="/music"] {
-    position: relative;
-    display: block;
-    min-height: clamp(4.25rem, 13vw, 5.7rem);
-    padding: 0;
-    background-image: url("/collage/music-sticker.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    color: transparent;
-    text-shadow: none;
-    aspect-ratio: 1680 / 558;
-  }
-
-  .site-nav__link[href="/music"] > span:first-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .site-nav__link[href="/music"] .site-nav__indicator {
-    display: none;
-  }
-
-  .site-nav__link[href="/live"] {
-    position: relative;
-    display: block;
-    min-height: clamp(4.25rem, 13vw, 5.7rem);
-    margin-inline: 0;
-    padding: 0;
-    background-image: url("/collage/live-rag-nav-bar.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    color: #fff3dc;
-    text-shadow: 0 0.08rem 0.08rem rgba(46, 10, 17, 0.32);
-    aspect-ratio: 1920 / 539;
-  }
-
-  .site-nav__link[href="/live"] .site-nav__label {
-    position: absolute;
-    top: 50%;
-    left: 38%;
-    width: auto;
-    height: auto;
-    padding: 0;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-    transform: translate(-50%, -54%);
-  }
-
-  .site-nav__link[href="/live"] .site-nav__indicator {
-    display: none;
   }
 
   .site-nav__link[href="/epk"] {
@@ -617,95 +524,31 @@ body.site-nav-drawer-open {
     display: none;
   }
 
-  .site-nav__link[href="/shop"] {
-    position: relative;
+  .site-nav__item--graphic:has(.site-nav__link--paper) {
+    justify-content: center;
+  }
+
+  .site-nav__link--paper {
+    width: auto;
+    max-width: 100%;
+    height: 3.5rem;
+    aspect-ratio: var(--paper-ratio);
+    align-items: center;
+    padding: 0.35rem;
+  }
+
+  .site-nav__link--paper .site-nav__rag,
+  .site-nav__link--paper .site-nav__indicator {
     display: block;
-    min-height: clamp(4.25rem, 13vw, 5.7rem);
-    padding: 0;
-    background-image: url("/collage/shop-sticker.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    color: transparent;
-    text-shadow: none;
-    aspect-ratio: 1680 / 558;
   }
 
-  .site-nav__link[href="/shop"] > span:first-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .site-nav__link[href="/shop"] .site-nav__indicator {
-    display: none;
-  }
-
-  .site-nav__link[href="/contact"] {
+  .site-nav__link--paper .site-nav__label {
     position: relative;
-    display: block;
-    min-height: clamp(4.25rem, 13vw, 5.7rem);
-    padding: 0;
-    background-image: url("/collage/Contact-Sticker.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    color: transparent;
-    text-shadow: none;
-    aspect-ratio: 1680 / 558;
-  }
-
-  .site-nav__link[href="/contact"] > span:first-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .site-nav__link[href="/contact"] .site-nav__indicator {
-    display: none;
-  }
-
-  .site-nav__link[href="/bio"] {
-    position: relative;
-    display: block;
-    min-height: clamp(4.25rem, 13vw, 5.7rem);
-    margin-top: 0;
-    padding: 0;
-    background-image: url("/collage/Bio-sticker.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    color: transparent;
-    text-shadow: none;
-    aspect-ratio: 4 / 1;
-  }
-
-  .site-nav__link[href="/bio"] > span:first-child {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .site-nav__link[href="/bio"] .site-nav__indicator {
-    display: none;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
   }
 
   .site-nav__indicator {

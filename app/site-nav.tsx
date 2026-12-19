@@ -4,28 +4,23 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import logo from "../public/Gemini_Generated_Image_4mr1b44mr1b44mr1-removebg-preview.png";
-import contactRag from "../public/collage/Contact-Rag-Nav-Bar.png";
+import logo from "../public/rivkala-logo.webp";
 import epkRag from "../public/collage/EPK-Rag-Nav-Bar.png";
-import liveRag from "../public/collage/live-rag-nav-bar-short.png";
-import musicRag from "../public/collage/Music-Rag-Nav-Bar.png";
-import shopRag from "../public/collage/Shop-Rag-Nav-Bar.png";
-import videoRag from "../public/collage/Video-Rag-Nav-Bar.png";
-import bioRag from "../public/collage/Bio-Rag-Nav-Bar.png";
+import aboutPaper from "../public/nav-paper/about.webp";
+import contactPaper from "../public/nav-paper/contact.webp";
+import livePaper from "../public/nav-paper/live.webp";
+import musicPaper from "../public/nav-paper/music.webp";
+import shopPaper from "../public/nav-paper/shop.webp";
+import videosPaper from "../public/nav-paper/videos.webp";
 
 const navItems = [
-  { href: "/music", label: "Music", rag: musicRag, tone: "dark" },
-  { href: "/videos", label: "Videos", rag: videoRag, tone: "light" },
-  { href: "/live", label: "Live", rag: liveRag, tone: "light" },
-  { href: "/bio", label: "Bio", rag: bioRag, tone: "dark" },
-  { href: "/epk", label: "EPK", rag: epkRag, tone: "dark" },
-  {
-    href: "/shop",
-    label: "Shop",
-    rag: shopRag,
-    tone: "dark",
-  },
-  { href: "/contact", label: "Contact", rag: contactRag, tone: "light" },
+  { href: "/music", label: "Music", rag: musicPaper, paper: true },
+  { href: "/videos", label: "Videos", rag: videosPaper, paper: true },
+  { href: "/live", label: "Live", rag: livePaper, paper: true },
+  { href: "/bio", label: "About", rag: aboutPaper, paper: true },
+  { href: "/epk", label: "EPK", rag: epkRag, paper: false },
+  { href: "/shop", label: "Shop", rag: shopPaper, paper: true },
+  { href: "/contact", label: "Contact", rag: contactPaper, paper: true },
 ];
 
 export default function SiteNav() {
@@ -89,7 +84,7 @@ export default function SiteNav() {
           className="site-nav__logo"
           src={logo}
           alt=""
-          priority
+          preload
         />
       </Link>
 
@@ -116,7 +111,7 @@ export default function SiteNav() {
         id="primary-navigation-menu"
         className={`site-nav__list${isMenuOpen ? " site-nav__list--open" : ""}`}
       >
-        {navItems.map(({ href, label, rag, tone }) => {
+        {navItems.map(({ href, label, rag, paper }) => {
           const isActive = pathname === href || pathname.startsWith(`${href}/`);
 
           return (
@@ -125,7 +120,7 @@ export default function SiteNav() {
                 href={href}
                 className={`site-nav__link${
                   isActive ? " site-nav__link--active" : ""
-                } site-nav__link--graphic site-nav__link--${tone}${
+                } site-nav__link--graphic ${paper ? "site-nav__link--paper" : "site-nav__link--epk"}${
                   tappedHref === href ? " site-nav__link--tapped" : ""
                 }`}
                 aria-current={isActive ? "page" : undefined}
@@ -140,7 +135,8 @@ export default function SiteNav() {
                   className="site-nav__rag"
                   src={rag}
                   alt=""
-                  sizes="(max-width: 640px) 1px, (max-width: 1100px) 11vw, 9rem"
+                  unoptimized={paper}
+                  sizes={paper ? undefined : "9rem"}
                 />
                 <span className="site-nav__label">{label}</span>
                 <span className="site-nav__indicator" aria-hidden="true" />
