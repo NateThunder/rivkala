@@ -37,6 +37,16 @@ Use the following palette as the site's authoritative colour scheme. These value
 
 Apply these colours consistently when adding or revising site UI. Preserve existing textures, imagery, effects, and art direction, and choose accessible foreground/background pairings with sufficient contrast. Do not introduce unrelated colours unless they are required by existing artwork, media, semantic states, or accessibility needs.
 
+## Typography
+
+Use the following type pairing as the site's authoritative typography:
+
+- Headings: **Old Standard**, using bold weight where emphasis or hierarchy requires it.
+- Body copy: **Tenor Sans**.
+- Combination treatments: pair an Old Standard heading with supporting Tenor Sans copy.
+
+Preserve this pairing when adding or revising site UI. Match the established casing, weight, scale, spacing, and composition of the surrounding design rather than applying one uniform treatment everywhere.
+
 # Image Optimisation Requirement
 
 The repository currently contains many large image assets. Image optimisation is a required part of work on this project.

@@ -45,9 +45,9 @@ type FeaturedReleasesProps = {
 export default async function FeaturedReleases({
   enableCollageParallax = false,
 }: FeaturedReleasesProps) {
-  const releases = (await getMusicLinks())
-    .filter((release) => release.is_featured)
-    .map(toRelease);
+  const musicLinks = await getMusicLinks();
+  const featuredLinks = musicLinks.filter((release) => release.is_featured);
+  const releases = (featuredLinks.length ? featuredLinks : musicLinks.slice(0, 3)).map(toRelease);
 
   if (!releases.length) return null;
 

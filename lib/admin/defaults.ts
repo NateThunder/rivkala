@@ -102,7 +102,7 @@ export const defaultMusicLinks: MusicLink[] = [
     id: "crushed-velvet",
     title: "Crushed Velvet",
     is_featured: false,
-    release_type: "EP",
+    release_type: "ALBUM",
     release_year: 2025,
     description: "Late nights, soft lights, and the things we pretend not to feel.",
     url: "https://rivkala.bandcamp.com/album/crushed-velvet",

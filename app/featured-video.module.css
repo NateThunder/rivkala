@@ -4,10 +4,6 @@
   overflow: hidden;
   margin-top: clamp(-6.5rem, -7vw, -4.5rem);
   padding-top: clamp(3rem, 5vw, 5rem);
-  background-image: url("/Backgrounds/Greed-Fabric.png");
-  background-position: top center;
-  background-repeat: no-repeat;
-  background-size: cover;
   color: #17120e;
   isolation: isolate;
 }
