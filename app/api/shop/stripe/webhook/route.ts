@@ -1,6 +1,6 @@
-import { getShopSecret } from "@/lib/shop/cloudflare";
-import { recordPaidShopOrder } from "@/lib/shop/orders";
-import { getShopStripe } from "@/lib/shop/stripe";
+import { getShopSecret } from "@/backend/config/cloudflare";
+import { recordPaidShopOrder } from "@/backend/payments/orders";
+import { getShopStripe } from "@/backend/payments/stripe";
 
 export async function POST(request: Request) {
   const stripe = await getShopStripe();

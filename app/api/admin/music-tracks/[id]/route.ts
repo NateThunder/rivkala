@@ -1,9 +1,9 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, parseBody } from "../../_lib";
-import { deleteRow, fetchRows, updateRow } from "@/lib/admin/store";
-import type { MusicLink, MusicTrack } from "@/lib/admin/types";
-import { optionalString, optionalUrl, requireString } from "@/lib/admin/validation";
-import { deleteReplacedSaleFiles, deleteSaleFiles, musicSalePayload } from "@/lib/admin/music-sales";
+import { adminRoute, data, parseBody } from "@/backend/services/admin-route";
+import { deleteRow, fetchRows, updateRow } from "@/backend/database/store";
+import type { MusicLink, MusicTrack } from "@/backend/types/admin";
+import { optionalString, optionalUrl, requireString } from "@/backend/validation/validation";
+import { deleteReplacedSaleFiles, deleteSaleFiles, musicSalePayload } from "@/backend/services/music-sales";
 
 function trackPatch(body: Record<string, unknown>, allowSale: boolean) {
   return {

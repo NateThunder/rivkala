@@ -13,7 +13,16 @@
     "d1:migrate": "wrangler d1 migrations apply rivkala-admin --remote",
     "r2:upload-epk": "wrangler r2 object put rivkala-media/epk-pdf/RIVKALA_EPK_OFFICIAL.pdf --file private-media/RIVKALA_EPK_OFFICIAL.pdf",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "predev": "npm run assets",
+    "prebuild": "npm run assets",
+    "prepreview": "npm run assets",
+    "predeploy": "npm run assets",
+    "preupload": "npm run assets",
+    "assets": "node scripts/assets.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "check": "node scripts/assets.mjs --check && npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.1",
@@ -35,9 +44,6 @@
     "typescript": "^5",
     "wrangler": "^4.106.0"
   },
-  "description": "This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).",
-  "main": "index.js",
-  "keywords": [],
-  "author": "",
+  "description": "Rivkala website, shop and content dashboard",
   "license": "ISC"
 }

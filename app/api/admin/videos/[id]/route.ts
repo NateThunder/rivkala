@@ -1,13 +1,13 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, ensureFeaturedVideo, parseBody, setFeaturedVideo } from "../../_lib";
-import { deleteRow, updateRow } from "@/lib/admin/store";
-import type { VideoRow } from "@/lib/admin/types";
+import { adminRoute, data, ensureFeaturedVideo, parseBody, setFeaturedVideo } from "@/backend/services/admin-route";
+import { deleteRow, updateRow } from "@/backend/database/store";
+import type { VideoRow } from "@/backend/types/admin";
 import {
   extractYouTubeId,
   requireString,
   requireUrl,
   youtubeWatchUrl,
-} from "@/lib/admin/validation";
+} from "@/backend/validation/validation";
 
 type RouteCtx = { params: Promise<{ id: string }> };
 

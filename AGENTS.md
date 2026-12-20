@@ -9,6 +9,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 This is the existing production website for **rivkala.com**.
 
+## Repository conventions
+
+Read ARCHITECTURE.md before moving code. Put public page code in app/(pages)/<page>/page.tsx (homepage in app/(pages)/(home)/page.tsx) and shared UI in app/global/. The About page uses app/(pages)/bio/. Keep admin/ and backend/ separate at the top level. Keep Next.js route settings in app/. Use kebab-case file and folder names except for framework conventions and existing external contracts. Create folders only when they have content.
+
+Preserve route URLs, API methods, uploaded paths, press downloads and database references. Keep original images in Git beside their WebP derivatives. Register public aliases in scripts/assets.json. Never edit generated public/assets/ files. Run npm run check and npm run build, then run node scripts/smoke.mjs against the local production server. Test responsive layouts and document changes to these conventions.
+
 ## Preserve the existing visual identity
 
 The site already has an established theme, visual language, typography, layouts, textures, effects, and art direction.
@@ -141,13 +147,7 @@ Do not only search `<Image>` and `<img>` components.
 
 ## Cleanup
 
-After references have been migrated successfully:
-
-- remove obsolete uncompressed `.jpg`, `.jpeg`, and `.png` files when they are no longer required;
-- do not leave duplicate original assets in the production bundle without a reason;
-- make sure deleting the old files does not break dynamic references or content.
-
-Before deleting anything, search the entire repository for references to the original filename.
+Keep every distinct original beside its WebP version. Deduplicate only byte-identical copies and preserve their old URLs in the manifest. Publish WebP for display and keep original formats available for required downloads and icons. Search all references, including dynamic paths and stored content, before removing redundant copies.
 
 ## Visual safety
 

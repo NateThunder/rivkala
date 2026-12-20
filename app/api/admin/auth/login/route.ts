@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { clearFailedLogins, createAdminSession, getLoginLock, recordFailedLogin, verifyAdminPassword } from "@/lib/admin/auth";
-import { jsonError, parseBody } from "../../_lib";
+import { clearFailedLogins, createAdminSession, getLoginLock, recordFailedLogin, verifyAdminPassword } from "@/backend/auth/auth";
+import { jsonError, parseBody } from "@/backend/services/admin-route";
 
 export async function POST(req: NextRequest) {
   try {

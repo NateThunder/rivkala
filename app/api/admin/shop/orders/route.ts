@@ -1,8 +1,8 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, parseBody } from "../../_lib";
-import { getShopDatabase } from "@/lib/shop/cloudflare";
-import { getShopStripe } from "@/lib/shop/stripe";
-import type { ShopOrderSummary } from "@/lib/shop/types";
+import { adminRoute, data, parseBody } from "@/backend/services/admin-route";
+import { getShopDatabase } from "@/backend/config/cloudflare";
+import { getShopStripe } from "@/backend/payments/stripe";
+import type { ShopOrderSummary } from "@/backend/types/shop";
 
 type OrderRow = {
   id: string;

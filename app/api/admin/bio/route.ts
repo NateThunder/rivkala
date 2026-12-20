@@ -1,9 +1,9 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, parseBody } from "../_lib";
-import { getBioCore } from "@/lib/admin/content";
-import { upsertSiteContent } from "@/lib/admin/store";
-import { requireString } from "@/lib/admin/validation";
-import type { BioCoreContent } from "@/lib/admin/types";
+import { adminRoute, data, parseBody } from "@/backend/services/admin-route";
+import { getBioCore } from "@/backend/services/content";
+import { upsertSiteContent } from "@/backend/database/store";
+import { requireString } from "@/backend/validation/validation";
+import type { BioCoreContent } from "@/backend/types/admin";
 
 function bioPayload(body: Record<string, unknown>): BioCoreContent {
   const rawLongBio = body.longBio;

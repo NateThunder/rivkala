@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data } from "../_lib";
-import { uploadMediaFile } from "@/lib/admin/store";
+import { adminRoute, data } from "@/backend/services/admin-route";
+import { uploadMediaFile } from "@/backend/storage/media";
 
 const acceptedBuckets = new Set(["music", "music-audio", "music-downloads", "epk-photos", "epk-pdf"]);
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);

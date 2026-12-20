@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { getMediaFile } from "@/lib/admin/store";
+import { getMediaFile } from "@/backend/storage/media";
 
 type RouteCtx = { params: Promise<{ key: string[] }> };
 

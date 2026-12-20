@@ -1,8 +1,8 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, parseBody } from "../../_lib";
-import { getShopCatalog } from "@/lib/shop/catalog";
-import { getShopBucket, getShopDatabase } from "@/lib/shop/cloudflare";
-import type { ShopProductPayload } from "@/lib/shop/types";
+import { adminRoute, data, parseBody } from "@/backend/services/admin-route";
+import { getShopCatalog } from "@/backend/services/catalog";
+import { getShopBucket, getShopDatabase } from "@/backend/config/cloudflare";
+import type { ShopProductPayload } from "@/backend/types/shop";
 
 function validateProduct(body: ShopProductPayload) {
   if (!body.name?.trim() || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug || "")) {
