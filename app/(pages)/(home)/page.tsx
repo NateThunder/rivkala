@@ -15,10 +15,13 @@ import promsLogo from "@/app/(pages)/(home)/assets/images/individual-assets/imag
 import isclLogo from "@/app/(pages)/(home)/assets/images/individual-assets/image10.webp";
 import youthLogo from "@/app/(pages)/(home)/assets/images/individual-assets/image11.webp";
 import northernLiveLogo from "@/app/(pages)/(home)/assets/images/individual-assets/image12.webp";
-import theatreFrame from "@/app/(pages)/(home)/assets/images/background-frame-velvet.webp";
+import theatreFrame from "@/app/(pages)/(home)/assets/images/stage-frame.webp";
 import FeaturedReleases from "@/app/(pages)/(home)/components/featured-releases";
 import FeaturedVideo from "@/app/(pages)/(home)/components/featured-video";
 import HomeAccolades from "@/app/(pages)/(home)/components/home-accolades";
+import StageArt from "./components/stage-art";
+import StageCurtain from "./components/stage-curtain";
+import curtainArt from "./assets/images/stage-curtain.webp";
 import SiteNav from "@/app/global/components/site-nav";
 import { defaultBioCore } from "@/backend/config/defaults";
 
@@ -91,12 +94,11 @@ export default function HomeView() {
       </section>
 
       <section className="home__stage" aria-label="About Rivkala and press">
-        <div className="home__theatre-frame" aria-hidden="true">
-          {["top", "middle", "bottom"].map((part) => (
-            <div className={`home__theatre-part home__theatre-part--${part}`} key={part}>
-              <Image src={theatreFrame} alt="" sizes="100vw" />
-            </div>
-          ))}
+        <div className="home__theatre-frame">
+          <StageCurtain>
+            <StageArt image={curtainArt} />
+          </StageCurtain>
+          <StageArt image={theatreFrame} />
         </div>
         <div className="home__frames">
           <MotionFrame as="blockquote" className="home__frame home__frame--silver">

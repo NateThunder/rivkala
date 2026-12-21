@@ -24,7 +24,7 @@ export default async function FeaturedVideo() {
                   src={poster}
                   alt=""
                   fill
-                  sizes="(max-width: 700px) 36vw, min(23vw, 20rem)"
+                  sizes="(width < 761px) calc(66.6vw - 1.332rem), min(27vw, 24rem)"
                 />
                 <iframe
                   className={styles.embed}
@@ -44,7 +44,7 @@ export default async function FeaturedVideo() {
                 height={875}
                 alt=""
                 aria-hidden="true"
-                sizes="(max-width: 700px) 54vw, min(34vw, 30rem)"
+                sizes="(width < 761px) calc(100vw - 2rem), min(41vw, 36rem)"
               />
             </div>
             <div className={styles.actions} aria-label="Featured video actions">
