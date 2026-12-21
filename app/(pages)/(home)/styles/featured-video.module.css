@@ -48,17 +48,17 @@
 
 .visualCluster {
   position: relative;
-  aspect-ratio: 1.32;
+  display: grid;
+  padding-block: 12cqw 10cqw;
   isolation: isolate;
 }
 
 .mediaBlock {
-  position: absolute;
+  position: relative;
   z-index: 2;
-  top: 21%;
-  left: 14%;
   display: grid;
-  width: 54%;
+  width: calc(100% - 2rem);
+  margin-inline: auto;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 0.75rem;
@@ -81,20 +81,24 @@
   }
 
   .title {
-    margin: 1.5cqw 15% -2.5cqw auto;
+    margin: 1.5cqw 15% 0 auto;
   }
 
   .visualCluster {
-    aspect-ratio: 40 / 23;
+    /* Match the 40:23 collage at 110% of the artboard width. */
+    aspect-ratio: 40 / 25.3;
+    padding-block: 0;
   }
 
   .mediaBlock {
-    top: 18%;
-    left: 27%;
-    width: 34%;
+    position: absolute;
+    top: 21.3%;
+    left: 23.6%;
+    width: 40.8%;
   }
 
   .artwork {
+    inset-inline: -5%;
     background-size: 100% auto;
   }
 }
@@ -177,7 +181,7 @@
 .actions {
   display: flex;
   width: max-content;
-  max-width: 80cqw;
+  max-width: 100%;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
@@ -186,7 +190,7 @@
 
 .videoButton {
   display: inline-flex;
-  min-height: clamp(2.5rem, 4.8cqw, 3rem);
+  min-height: clamp(2.75rem, 4.8cqw, 3rem);
   align-items: center;
   justify-content: center;
   gap: clamp(0.42rem, 1cqw, 0.7rem);
@@ -271,7 +275,6 @@
   }
 
   .videoButton {
-    min-height: 2.45rem;
     padding-inline: 0.7rem;
     font-size: 0.54rem;
     letter-spacing: 0.15em;

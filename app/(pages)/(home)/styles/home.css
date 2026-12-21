@@ -165,9 +165,102 @@
   position: absolute;
   inset: calc(-1 * var(--frame-overlap)) 0 0;
   z-index: 10;
+  pointer-events: none;
+}
+
+.home__theatre-art {
+  position: absolute;
+  inset: 0;
   display: grid;
   grid-template-rows: var(--frame-top) minmax(0, 1fr) var(--frame-bottom);
-  pointer-events: none;
+}
+
+.home__stage-aperture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* Keep the media inside the outer silhouette. The extracted frame defines the visible opening. */
+  clip-path: polygon(
+    30% calc(var(--frame-top) * .58),
+    70% calc(var(--frame-top) * .58),
+    90% calc(var(--frame-top) * .80),
+    92% var(--frame-top),
+    92% calc(100% - var(--frame-bottom) * .76),
+    83% calc(100% - var(--frame-bottom) * .65),
+    17% calc(100% - var(--frame-bottom) * .65),
+    8% calc(100% - var(--frame-bottom) * .76),
+    8% var(--frame-top),
+    10% calc(var(--frame-top) * .80)
+  );
+}
+
+.home__stage-screen,
+.home__stage-aperture button {
+  position: absolute;
+  inset: calc(var(--frame-top) * .58) 8% calc(var(--frame-bottom) * .65);
+}
+
+.home__stage-screen {
+  background: #011e34 url("/assets/home/images/stage-stop-motion-poster.webp") center / cover;
+}
+
+.home__stage-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+
+.home__stage-aperture[data-open] {
+  --curtain-open: 1;
+}
+
+.home__stage-aperture[data-playing] video {
+  opacity: 1;
+}
+
+.home__stage-aperture button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.home__stage-aperture button:focus-visible {
+  outline: 3px solid #f2d9a0;
+  outline-offset: -5px;
+}
+
+.home__stage-curtain {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  overflow: hidden;
+}
+
+.home__stage-curtain .home__theatre-art {
+  width: 200%;
+}
+
+.home__stage-curtain--left {
+  left: 0;
+  transform: translateX(calc(var(--curtain-open, 0) * -100%));
+}
+
+.home__stage-curtain--right {
+  right: 0;
+  transform: translateX(calc(var(--curtain-open, 0) * 100%));
+}
+
+.home__stage-curtain--right .home__theatre-art {
+  inset-inline: auto 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home__stage-curtain {
+    transition: transform 480ms cubic-bezier(.22, 1, .36, 1);
+  }
 }
 
 /* Scale the curtain and straight rails independently of the decorative ends. */
@@ -201,12 +294,28 @@
 .home__frames {
   position: relative;
   z-index: 14;
+  pointer-events: none;
   height: 102cqw;
   color: #f2d9a0;
   font-family: var(--font-tenor-sans), sans-serif;
   font-size: 1.38cqw;
   line-height: 1.3;
   text-align: center;
+}
+
+.home__stage:has(.home__stage-aperture[data-open]) .home__frames {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.home__stage:has(.home__stage-aperture[data-open]) .home__frame a {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home__frames {
+    transition: opacity 480ms ease, visibility 480ms;
+  }
 }
 
 .home__frame {
@@ -277,6 +386,7 @@
 }
 
 .home__frame a {
+  pointer-events: auto;
   color: inherit;
   font: .8em/1.2 var(--font-tenor-sans), sans-serif;
   text-decoration: underline;

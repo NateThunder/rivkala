@@ -1,4 +1,5 @@
 {
+  "Backgrounds/gallery-paper.webp": "app/(pages)/gallery/assets/images/gallery-paper.png",
   "home-release-assets/polaroid-paper.png": "app/(pages)/(home)/assets/images/decor/polaroid-paper.png",
   "home-release-assets/cabaret-lipstick-print.png": "app/(pages)/(home)/assets/images/decor/cabaret-lipstick-print.png",
   "home-release-assets/featured-heading-oxblood.png": "app/(pages)/(home)/assets/images/decor/featured-heading-oxblood.png",
@@ -20,6 +21,9 @@
   "Backgrounds/background frame.png": "app/global/assets/images/background-frame.png",
   "Backgrounds/background-frame-4k.webp": "app/global/assets/images/background-frame-4k.webp",
   "Backgrounds/background-frame-velvet.webp": "app/(pages)/(home)/assets/images/background-frame-velvet.webp",
+  "Backgrounds/stage-curtain.webp": "app/(pages)/(home)/assets/images/stage-curtain.png",
+  "Backgrounds/stage-frame.webp": "app/(pages)/(home)/assets/images/stage-frame.png",
+  "Backgrounds/stage-stop-motion-poster.webp": "app/(pages)/(home)/assets/images/stage-stop-motion-poster.png",
   "Backgrounds/banner hero top black paper.PNG": "app/global/assets/images/banner-hero-top-black-paper.png",
   "Backgrounds/black paper.png": "app/global/assets/images/black-paper.png",
   "Backgrounds/black_paper_transparent.png": "app/(pages)/shop/assets/images/black-paper-transparent.png",
