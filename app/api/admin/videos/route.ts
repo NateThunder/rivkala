@@ -1,14 +1,14 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, ensureFeaturedVideo, parseBody, setFeaturedVideo } from "../_lib";
-import { fetchRows, insertRow } from "@/lib/admin/store";
-import type { VideoRow } from "@/lib/admin/types";
+import { adminRoute, data, ensureFeaturedVideo, parseBody, setFeaturedVideo } from "@/backend/services/admin-route";
+import { fetchRows, insertRow } from "@/backend/database/store";
+import type { VideoRow } from "@/backend/types/admin";
 import {
   extractYouTubeId,
   requireOrder,
   requireString,
   requireUrl,
   youtubeWatchUrl,
-} from "@/lib/admin/validation";
+} from "@/backend/validation/validation";
 
 function videoPayload(body: Record<string, unknown>, orderFallback: number) {
   const youtubeUrl = requireUrl(body.youtube_url, "youtube_url");

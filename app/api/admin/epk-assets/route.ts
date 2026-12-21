@@ -1,9 +1,9 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, parseBody } from "../_lib";
-import { getEpkPdf, getEpkPhotoSlots } from "@/lib/admin/content";
-import { updateEpkPhotoSlot, upsertSiteContent } from "@/lib/admin/store";
-import { requireString } from "@/lib/admin/validation";
-import type { EpkPdfContent, EpkPhotoSlot } from "@/lib/admin/types";
+import { adminRoute, data, parseBody } from "@/backend/services/admin-route";
+import { getEpkPdf, getEpkPhotoSlots } from "@/backend/services/content";
+import { updateEpkPhotoSlot, upsertSiteContent } from "@/backend/database/store";
+import { requireString } from "@/backend/validation/validation";
+import type { EpkPdfContent, EpkPhotoSlot } from "@/backend/types/admin";
 
 function pdfPayload(value: unknown): EpkPdfContent {
   const body = value as Record<string, unknown>;

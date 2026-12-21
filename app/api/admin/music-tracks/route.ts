@@ -1,9 +1,9 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, parseBody } from "../_lib";
-import { fetchRows, insertRow } from "@/lib/admin/store";
-import type { MusicLink, MusicTrack } from "@/lib/admin/types";
-import { optionalString, optionalUrl, requireOrder, requireString } from "@/lib/admin/validation";
-import { musicSalePayload } from "@/lib/admin/music-sales";
+import { adminRoute, data, parseBody } from "@/backend/services/admin-route";
+import { fetchRows, insertRow } from "@/backend/database/store";
+import type { MusicLink, MusicTrack } from "@/backend/types/admin";
+import { optionalString, optionalUrl, requireOrder, requireString } from "@/backend/validation/validation";
+import { musicSalePayload } from "@/backend/services/music-sales";
 
 function trackPayload(body: Record<string, unknown>, orderFallback: number, allowSale: boolean) {
   return {

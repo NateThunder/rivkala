@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data } from "../../_lib";
-import { getShopBucket } from "@/lib/shop/cloudflare";
+import { adminRoute, data } from "@/backend/services/admin-route";
+import { getShopBucket } from "@/backend/config/cloudflare";
 
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/avif"]);
 const downloadTypes = new Set([

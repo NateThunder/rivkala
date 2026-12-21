@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, parseBody } from "../../_lib";
-import { getShopDatabase } from "@/lib/shop/cloudflare";
+import { adminRoute, data, parseBody } from "@/backend/services/admin-route";
+import { getShopDatabase } from "@/backend/config/cloudflare";
 
 type CategoryPayload = { id?: string; name?: string; slug?: string; active?: boolean };
 

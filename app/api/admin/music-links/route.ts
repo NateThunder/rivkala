@@ -1,10 +1,10 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, parseBody } from "../_lib";
-import { fetchRows, insertRow } from "@/lib/admin/store";
-import { getMusicLinks } from "@/lib/admin/content";
-import type { MusicLink } from "@/lib/admin/types";
-import { optionalString, optionalUrl, requireOrder, requireString } from "@/lib/admin/validation";
-import { musicSalePayload } from "@/lib/admin/music-sales";
+import { adminRoute, data, parseBody } from "@/backend/services/admin-route";
+import { fetchRows, insertRow } from "@/backend/database/store";
+import { getMusicLinks } from "@/backend/services/content";
+import type { MusicLink } from "@/backend/types/admin";
+import { optionalString, optionalUrl, requireOrder, requireString } from "@/backend/validation/validation";
+import { musicSalePayload } from "@/backend/services/music-sales";
 
 function releaseType(value: unknown): MusicLink["release_type"] {
   if (value === "ALBUM" || value === "EP" || value === "SINGLE") return value;

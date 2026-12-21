@@ -1,14 +1,14 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, parseBody } from "../../_lib";
-import { deleteRow, updateRow } from "@/lib/admin/store";
-import type { Gig } from "@/lib/admin/types";
+import { adminRoute, data, parseBody } from "@/backend/services/admin-route";
+import { deleteRow, updateRow } from "@/backend/database/store";
+import type { Gig } from "@/backend/types/admin";
 import {
   optionalString,
   optionalUrl,
   requireDateIso,
   requireLineupPreset,
   requireString,
-} from "@/lib/admin/validation";
+} from "@/backend/validation/validation";
 
 type RouteCtx = { params: Promise<{ id: string }> };
 

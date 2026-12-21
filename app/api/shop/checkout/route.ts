@@ -1,12 +1,13 @@
+import { encodeCheckoutLine, validCheckoutLine } from "@/backend/payments/checkout-line";
 import type Stripe from "stripe";
-import { encodeCheckoutLine, resolveCheckoutLine, validCheckoutLine } from "@/lib/shop/checkout-items";
-import { getShopSecret } from "@/lib/shop/cloudflare";
-import { getShopStripe } from "@/lib/shop/stripe";
-import type { ShopCheckoutLine } from "@/lib/shop/types";
+import { resolveCheckoutLine } from "@/backend/payments/checkout-items";
+import { getShopSecret } from "@/backend/config/cloudflare";
+import { getShopStripe } from "@/backend/payments/stripe";
+import type { ShopCheckoutLine } from "@/backend/types/shop";
 
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as { lines?: ShopCheckoutLine[] } | null;
-  if (!body?.lines?.length || body.lines.length > 30) {
+  if (!Array.isArray(body?.lines) || !body.lines.length || body.lines.length > 30) {
     return Response.json({ error: "The cart is invalid." }, { status: 400 });
   }
   if (body.lines.some((line) => !validCheckoutLine(line))) {

@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
-import { adminRoute, data, parseBody } from "../_lib";
-import { fetchRows, insertRow } from "@/lib/admin/store";
-import type { Gig } from "@/lib/admin/types";
+import { adminRoute, data, parseBody } from "@/backend/services/admin-route";
+import { fetchRows, insertRow } from "@/backend/database/store";
+import type { Gig } from "@/backend/types/admin";
 import {
   optionalString,
   optionalUrl,
@@ -9,7 +9,7 @@ import {
   requireLineupPreset,
   requireOrder,
   requireString,
-} from "@/lib/admin/validation";
+} from "@/backend/validation/validation";
 
 function gigPayload(body: Record<string, unknown>, orderFallback: number) {
   const lineupPreset = requireLineupPreset(body.lineup_preset);
