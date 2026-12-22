@@ -14,7 +14,6 @@
 
 .home__hero {
   position: relative;
-  min-height: max(100svh, 58rem);
   overflow: clip;
   overflow-clip-margin: 6cqw;
   background: radial-gradient(ellipse at 72% 45%, rgb(11 96 111 / 28%), transparent 68%);
@@ -25,7 +24,6 @@
   position: absolute;
   inset: 0 0 auto;
   z-index: 30;
-  padding: 0.85rem 1rem 0;
 }
 
 .home__masthead .site-nav {
@@ -86,7 +84,6 @@
   --accolade-lift: 0.5rem;
   position: absolute;
   left: 1.1%;
-  bottom: calc(clamp(4.5rem, 21cqw, 6.25rem) + var(--accolade-lift));
   z-index: 9;
   width: min(92%, 30rem);
   aspect-ratio: 64 / 27;
@@ -486,39 +483,69 @@
   }
 }
 
-@media (min-width: 48rem) {
+@media (width < 48rem) {
   .home__hero {
-    min-height: max(100svh, 48rem);
-  }
-
-  .home__masthead {
-    padding: 1.25rem clamp(1.25rem, 3vw, 2.5rem) 0;
+    padding-top: clamp(5.5rem, 25vw, 7.2rem);
   }
 
   .home__hero-copy {
-    top: calc(clamp(9rem, 18vh, 12rem) - 1rem);
-    left: 4vw;
-    width: min(48vw, 34rem);
+    position: relative;
+    top: auto;
   }
 
   .home__portrait-collage {
-    width: min(54vw, 33.6rem);
+    position: relative;
+    margin: 1rem 0 0 auto;
   }
 
+  /* Follow the arch and keep the rims tucked behind it as the logos turn. */
+  .home__accolades {
+    left: 7.4%;
+    bottom: 10cqw;
+    width: 86%;
+    translate: none;
+  }
+
+  .home__accolade--northern,
+  .home__accolade--proms {
+    bottom: -21%;
+  }
+
+  .home__accolade--iscl {
+    bottom: 0;
+  }
+}
+
+@media (48rem <= width < 70rem) {
+  .home__hero {
+    min-height: clamp(74vw, 100svh, 120vw);
+  }
+
+  .home__hero-copy {
+    top: clamp(7rem, 14svh, 17vw);
+    left: 4vw;
+    width: clamp(57vw, 49svh, 65vw);
+  }
+
+  .home__portrait-collage {
+    width: clamp(51vw, 49svh, 64vw);
+  }
+
+  .home__accolades {
+    bottom: 5cqw;
+    width: 57%;
+    translate: none;
+  }
+}
+
+@media (min-width: 70rem) {
   .home__accolades {
     bottom: calc(2.75cqw + var(--accolade-lift));
     width: 50%;
   }
 
-}
-
-@media (min-width: 70rem) {
   .home__hero {
     min-height: clamp(47rem, 56.25vw, 67.5rem);
-  }
-
-  .home__masthead {
-    padding: 0 0 0;
   }
 
   .home__masthead .site-nav {
@@ -528,7 +555,7 @@
   .home__masthead .site-nav__list {
     align-items: center;
     gap: clamp(0.25rem, 0.7vw, 0.85rem);
-    margin: 1.2rem 0.85rem 0 auto;
+    margin: 1.2rem 0 0 auto;
     background: none;
   }
 

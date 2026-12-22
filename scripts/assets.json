@@ -1,4 +1,17 @@
 {
+  "Music/teal-damask.webp": "app/(pages)/music/assets/images/backgrounds/teal-damask.png",
+  "Music/teal-damask-1100.webp": "app/(pages)/music/assets/images/backgrounds/teal-damask-1100.webp",
+  "Music/upper-curtains.webp": "app/(pages)/music/assets/images/backgrounds/upper-curtains.png",
+  "Music/upper-curtains-1440.webp": "app/(pages)/music/assets/images/backgrounds/upper-curtains-1440.webp",
+  "Music/antique-gold-frame.webp": "app/(pages)/music/assets/images/backgrounds/antique-gold-frame.png",
+  "Music/antique-gold-frame-1440.webp": "app/(pages)/music/assets/images/backgrounds/antique-gold-frame-1440.webp",
+  "Music/nav-gold-divider.webp": "app/(pages)/music/assets/images/backgrounds/nav-gold-divider.png",
+  "Music/nav-gold-divider-1440.webp": "app/(pages)/music/assets/images/backgrounds/nav-gold-divider-1440.webp",
+  "Shop/fringes.png": "app/(pages)/shop/assets/images/fringes.png",
+  "Shop/collection-collage.png": "app/(pages)/shop/assets/images/collection-collage.png",
+  "Shop/gold-paper.png": "app/(pages)/shop/assets/images/gold-paper.png",
+  "Shop/gold-paper-960.webp": "app/(pages)/shop/assets/images/gold-paper-960.webp",
+  "Shop/gold-paper-3840.webp": "app/(pages)/shop/assets/images/gold-paper-3840.webp",
   "Backgrounds/gallery-paper.webp": "app/(pages)/gallery/assets/images/gallery-paper.png",
   "home-release-assets/polaroid-paper.png": "app/(pages)/(home)/assets/images/decor/polaroid-paper.png",
   "home-release-assets/cabaret-lipstick-print.png": "app/(pages)/(home)/assets/images/decor/cabaret-lipstick-print.png",
@@ -476,5 +489,7 @@
   "video_section_separated_assets/orange-tiles.png": "app/(pages)/videos/assets/images/orange-tiles.png",
   "video_section_separated_assets/rag.png": "app/(pages)/videos/assets/images/rag.png",
   "video_section_separated_assets/red-texture.png": "app/(pages)/videos/assets/images/red-texture.png",
-  "window.svg": "app/global/assets/images/window.svg"
+  "window.svg": "app/global/assets/images/window.svg",
+  "music/lamp-body.webp": "app/(pages)/music/assets/images/lamp-body.png",
+  "music/lamp-handle.webp": "app/(pages)/music/assets/images/lamp-handle.png"
 }

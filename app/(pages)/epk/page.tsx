@@ -104,7 +104,7 @@ export default async function EpkPage() {
       </video>
       <div className={styles.wall} aria-hidden="true" />
 
-      <header className={styles.siteHeader}>
+      <header className={`site-masthead ${styles.siteHeader}`}>
         <SiteNav />
       </header>
 

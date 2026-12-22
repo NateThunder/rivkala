@@ -55,7 +55,7 @@ export default async function MusicPage() {
   });
 
   return (
-    <SectionPage title="Music">
+    <SectionPage title="Music" variant="music">
       <MusicPageClient musicLinks={musicLinks} />
     </SectionPage>
   );

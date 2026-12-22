@@ -36,6 +36,22 @@ body.site-nav-drawer-open {
   overflow: hidden;
 }
 
+.site-masthead {
+  padding: 0.85rem 1rem 0;
+}
+
+@media (48rem <= width < 70rem) {
+  .site-masthead {
+    padding: 1.25rem clamp(1.25rem, 3vw, 2.5rem) 0;
+  }
+}
+
+@media (min-width: 70rem) {
+  .site-masthead {
+    padding: 0 0.85rem 0 0;
+  }
+}
+
 .site-nav {
   position: relative;
   z-index: 3;
@@ -329,6 +345,17 @@ body.site-nav-drawer-open {
   display: none;
 }
 
+.section-page--music .section-page__bg {
+  inset-block-start: 0;
+  background: #011e34 url("/assets/music/images/backgrounds/teal-damask-1100.webp") center top / max(100%, 52rem) auto repeat-y;
+}
+
+@media (min-width: 70rem) and (min-resolution: 1.5dppx), (min-width: 90rem) {
+  .section-page--music .section-page__bg {
+    background-image: url("/assets/music/images/backgrounds/teal-damask.webp");
+  }
+}
+
 .section-page__bg {
   position: absolute;
   inset-inline: 0;
@@ -349,9 +376,20 @@ body.site-nav-drawer-open {
 .section-page__header {
   position: relative;
   z-index: 30;
-  width: min(calc(100% - 3rem), 80rem);
-  margin: 0 auto;
-  padding: 1.35rem 0 0;
+}
+
+.section-page--music .site-nav__brand {
+  margin-bottom: -1rem;
+}
+
+@media (min-width: 70rem) {
+  .section-page--music .site-nav__list {
+    margin-top: 1.2rem;
+  }
+
+  .section-page--music .site-nav__brand {
+    margin-bottom: clamp(-7rem, -5.4vw, -3rem);
+  }
 }
 
 .section-page__content {
@@ -377,10 +415,6 @@ body.site-nav-drawer-open {
 }
 
 @media (width < 70rem) {
-  .section-page__header {
-    width: 100%;
-    padding: clamp(1rem, 2vw, 1.4rem) clamp(1.25rem, 4vw, 2.25rem) 0;
-  }
   .site-nav {
     align-items: flex-start;
     justify-content: space-between;
@@ -576,11 +610,6 @@ body.site-nav-drawer-open {
   .section-page__bg--paper {
     inset-block-start: 7rem;
     background-size: cover;
-  }
-
-  .section-page__header {
-    width: 100%;
-    padding: 1rem clamp(1.25rem, 4vw, 2.25rem) 0;
   }
 
 }

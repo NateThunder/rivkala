@@ -16,7 +16,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
   const { products } = await getShopCatalog();
   return (
     <div className={styles.shopShell}>
-      <header className={styles.shopHeader}><SiteNav /></header>
+      <header className={`site-masthead ${styles.shopHeader}`}><SiteNav /></header>
       <ShopStoreProvider>
         <main>{children}</main>
         <ShopCartDrawer products={products} />

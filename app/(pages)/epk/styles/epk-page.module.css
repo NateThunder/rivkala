@@ -60,9 +60,6 @@
 .page > .siteHeader {
   position: relative;
   z-index: 1000;
-  width: min(calc(100% - 3rem), 80rem);
-  margin: 0 auto;
-  padding-top: 1.35rem;
 }
 
 .page :global(.site-nav) {
@@ -861,11 +858,6 @@
 }
 
 @media (max-width: 900px) {
-  .siteHeader {
-    width: calc(100% - 2rem);
-    padding-top: 0.75rem;
-  }
-
   .epkHeader {
     width: min(76.8vw, 33.6rem);
     margin-top: 0.85rem;
