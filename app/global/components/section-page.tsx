@@ -3,7 +3,7 @@ import SiteNav from "@/app/global/components/site-nav";
 
 type SectionPageProps = {
   title: string;
-  variant?: "default" | "contact" | "live";
+  variant?: "default" | "contact" | "live" | "music";
   children?: ReactNode;
 };
 
@@ -20,7 +20,7 @@ export default function SectionPage({
     >
       <div className="section-page__bg section-page__bg--paper" aria-hidden="true" />
 
-      <header className="section-page__header">
+      <header className="site-masthead section-page__header">
         <SiteNav />
       </header>
 

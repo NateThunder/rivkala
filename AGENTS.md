@@ -11,6 +11,10 @@ This is the existing production website for **rivkala.com**.
 
 ## Repository conventions
 
+When asked to “generate the assets,” generate the requested assets and install them on the relevant page or feature.
+
+Use the shared `site-masthead` class on public headers containing `SiteNav` so the logo keeps the homepage placement across routes.
+
 Read ARCHITECTURE.md before moving code. Put public page code in app/(pages)/<page>/page.tsx (homepage in app/(pages)/(home)/page.tsx) and shared UI in app/global/. The About page uses app/(pages)/bio/. Keep admin/ and backend/ separate at the top level. Keep Next.js route settings in app/. Use kebab-case file and folder names except for framework conventions and existing external contracts. Create folders only when they have content.
 
 Preserve route URLs, API methods, uploaded paths, press downloads and database references. Keep original images in Git beside their WebP derivatives. Register public aliases in scripts/assets.json. Never edit generated public/assets/ files. Run npm run check and npm run build, then run node scripts/smoke.mjs against the local production server. Test responsive layouts and document changes to these conventions.

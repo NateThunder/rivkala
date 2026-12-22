@@ -1,16 +1,14 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties } from "react";
 import type { MusicLink, MusicTrack } from "@/backend/types/admin";
 import { formatGBP } from "@/backend/services/money";
-import beigeTape from "@/app/global/assets/images/decor/beige-tape.webp";
-import blackTape from "@/app/global/assets/images/decor/black-tape.webp";
+import oliveTape from "@/app/(pages)/(home)/assets/images/decor/release-tape-olive.webp";
+import tealTape from "@/app/(pages)/(home)/assets/images/decor/release-tape-teal.webp";
 import faceCollage from "@/app/global/assets/images/decor/surreal-eyes-lips-collage-web.webp";
-import lamp from "@/app/global/assets/images/decor/vintage-fringe-lamp-web.webp";
+import MusicLamp from "./music-lamp";
 import musicHeader from "@/app/(pages)/music/assets/images/music-header.webp";
-import newspaper from "@/app/(pages)/music/assets/images/decor/newspaper-scrap.webp";
-import pinkTape from "@/app/(pages)/music/assets/images/decor/pink-tape.webp";
 import coverPlayButton from "@/app/(pages)/music/assets/images/playb-button.webp";
 import styles from "@/app/(pages)/music/styles/music-page.module.css";
 
@@ -18,7 +16,6 @@ type Platform = "spotify" | "apple" | "bandcamp" | "youtube";
 type Filter = "ALL" | MusicLink["release_type"];
 type ActiveTrack = { release: MusicLink; track: MusicTrack };
 
-const tapeByIndex: StaticImageData[] = [beigeTape, blackTape, pinkTape];
 const filters: Array<{ id: Filter; label: string }> = [
   { id: "ALL", label: "All" },
   { id: "ALBUM", label: "Albums" },
@@ -154,10 +151,10 @@ export default function MusicPageClient({ musicLinks }: { musicLinks: MusicLink[
   }, { spotify: "", apple: "", bandcamp: "", youtube: "" });
 
   return <section className={styles.musicPage} aria-labelledby="featured-releases-title">
+    <div className={styles.goldFrame} aria-hidden="true" />
     <audio ref={audioRef} preload="metadata" />
-    <Image className={styles.lamp} src={lamp} alt="" aria-hidden="true" priority />
+    <MusicLamp />
     <Image className={styles.faceCollage} src={faceCollage} alt="" aria-hidden="true" priority />
-    <div className={styles.lowerLeftCollage} aria-hidden="true"><Image src={newspaper} alt="" /><span className={styles.lipstickMark} /></div>
     <div className={styles.inner}>
       <header className={styles.hero}>
         <h2 id="featured-releases-title" className="sr-only">Rivkala music</h2>
@@ -171,11 +168,10 @@ export default function MusicPageClient({ musicLinks }: { musicLinks: MusicLink[
           const isOpen = openReleaseId === release.id;
           const tracks = release.tracks ?? [];
           return <article id={`release-${release.id}`} key={release.id} className={`${styles.releaseRow}${index % 2 ? ` ${styles.releaseRowReverse}` : ""}${isOpen ? ` ${styles.releaseRowActive}` : ""}`} style={{ "--art-tilt": `${index % 2 ? 0.8 : -0.8}deg` } as CSSProperties}>
-            <div className={styles.artworkColumn}><div className={styles.artworkWrap}><button className={styles.artworkCoverButton} type="button" aria-expanded={isOpen} aria-label={`${isOpen ? "Close" : "Open"} ${release.title} track list`} onClick={() => setOpenReleaseId(isOpen ? null : release.id)}><span className={styles.artworkFrame}><Image className={styles.artwork} src={release.thumbnail_src} alt={release.thumbnail_alt || `${release.title} cover artwork`} width={800} height={800} unoptimized={release.thumbnail_src.startsWith("/api/media/")} sizes="(max-width: 640px) 78vw, (max-width: 1000px) 38vw, 370px" /></span><Image className={styles.artworkTape} src={tapeByIndex[index % tapeByIndex.length]} alt="" aria-hidden="true" /></button><button className={`${styles.tornPlayButton}${active?.release.id === release.id && isPlaying ? ` ${styles.tornPlayButtonActive}` : ""}`} type="button" aria-label={`Play ${release.title}`} onClick={() => { const firstPlayable = tracks.find((track) => track.audio_src); if (firstPlayable) void loadTrack(release, firstPlayable, true); else { setOpenReleaseId(release.id); setError("Audio has not been uploaded for this release yet."); } }}><Image src={coverPlayButton} alt="" aria-hidden="true" sizes="(max-width: 640px) 4.5rem, 5.5rem" /></button></div></div>
+            <div className={styles.artworkColumn}><div className={styles.artworkWrap}><button className={styles.artworkCoverButton} type="button" aria-expanded={isOpen} aria-label={`${isOpen ? "Close" : "Open"} ${release.title} track list`} onClick={() => setOpenReleaseId(isOpen ? null : release.id)}><span className={styles.artworkFrame}><Image className={styles.artwork} src={release.thumbnail_src} alt={release.thumbnail_alt || `${release.title} cover artwork`} width={800} height={800} unoptimized={release.thumbnail_src.startsWith("/api/media/")} sizes="(max-width: 640px) 78vw, (max-width: 1000px) 38vw, 370px" /></span><Image className={release.release_type === "SINGLE" ? `${styles.artworkTape} ${styles.artworkTapeSingle}` : styles.artworkTape} src={release.release_type === "SINGLE" ? oliveTape : tealTape} alt="" sizes="140px" /></button><button className={`${styles.tornPlayButton}${active?.release.id === release.id && isPlaying ? ` ${styles.tornPlayButtonActive}` : ""}`} type="button" aria-label={`Play ${release.title}`} onClick={() => { const firstPlayable = tracks.find((track) => track.audio_src); if (firstPlayable) void loadTrack(release, firstPlayable, true); else { setOpenReleaseId(release.id); setError("Audio has not been uploaded for this release yet."); } }}><Image src={coverPlayButton} alt="" aria-hidden="true" sizes="(max-width: 640px) 4.5rem, 5.5rem" /></button></div></div>
             <div className={styles.releaseCopy}>
               <span className={styles.releaseType}>{release.release_type === "ALBUM" ? "Album" : release.release_type === "SINGLE" ? "Single" : "EP"} · {release.release_year}</span>
               <h3>{release.title}</h3>
-              <svg className={styles.wavyDivider} viewBox="0 0 360 18" preserveAspectRatio="none" aria-hidden="true"><path d="M1 9 C10 1 20 1 30 9 S50 17 60 9 S80 1 90 9 S110 17 120 9 S140 1 150 9 S170 17 180 9 S200 1 210 9 S230 17 240 9 S260 1 270 9 S290 17 300 9 S320 1 330 9 S350 17 359 9" /></svg>
               <p>{release.description || "A Rivkala release made for full-volume listening."}</p>
               <PlatformLinks links={releaseLinks(release)} label={`Listen to ${release.title}`} />
               <div className={styles.releaseActions}><button type="button" className={styles.trackListToggle} aria-expanded={isOpen} onClick={() => setOpenReleaseId(isOpen ? null : release.id)}>{isOpen ? "Close tracks" : `View ${tracks.length || ""} track${tracks.length === 1 ? "" : "s"}`}</button>{release.sale_enabled ? <button type="button" className={styles.buyButton} disabled={buyingSale === `release:${release.id}`} onClick={() => void buy("release", release.id)}>{buyingSale === `release:${release.id}` ? "Opening checkout…" : `Buy ${release.release_type === "SINGLE" ? "single" : "release"} · ${formatGBP(release.price_gbp)}`}</button> : null}</div>

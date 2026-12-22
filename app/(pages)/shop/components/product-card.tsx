@@ -24,23 +24,18 @@ export function ShopProductCard({ product, index }: { product: ShopProduct; inde
 
   return (
     <article className={styles.productCard} style={{ "--card-index": index } as React.CSSProperties}>
-      <Link className={styles.productImage} href={`/shop/products/${product.slug}`}>
+      <Link aria-label={product.name} className={styles.productImage} href={`/shop/products/${product.slug}`}>
         <ShopProductImageView
           image={product.images[0]}
-          sizes="(max-width: 760px) 100vw, 33vw"
+          sizes="(max-width: 640px) 80vw, (max-width: 900px) 40vw, 26vw"
           priority={index === 0}
         />
-        {product.featured ? <span className={styles.featuredTag}>Rivkala’s pick</span> : null}
       </Link>
       <div className={styles.productMeta}>
-        <div>
-          <p className={styles.kicker}>{product.categoryName}</p>
-          <h3><Link href={`/shop/products/${product.slug}`}>{product.name}</Link></h3>
-          <p className={styles.productSummary}>{product.summary}</p>
-        </div>
+        <h2><Link href={`/shop/products/${product.slug}`}>{product.name}</Link></h2>
         <div className={styles.productBuyRow}>
           <strong>{lowest === null ? "Unavailable" : `${available.length > 1 ? "From " : ""}${formatGBP(lowest)}`}</strong>
-          {quickVariant ? (
+          {!available.length ? null : quickVariant ? (
             <button className={styles.inkButton} type="button" onClick={quickAdd}>
               {added ? "Added!" : "Add to cart"}
             </button>

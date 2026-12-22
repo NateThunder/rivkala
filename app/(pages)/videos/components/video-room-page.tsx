@@ -12,7 +12,7 @@ export default function VideoRoomPage({ className = "", videos }: VideoRoomPageP
 
   return (
     <main className={`${styles.page} ${className}`}>
-      <header className={styles.siteHeader}>
+      <header className={`site-masthead ${styles.siteHeader}`}>
         <SiteNav />
       </header>
 

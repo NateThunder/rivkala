@@ -58,7 +58,7 @@ export default function HomeView() {
   return (
     <main className="home">
       <section className="home__hero" aria-labelledby="home-title">
-        <header className="home__masthead">
+        <header className="site-masthead home__masthead">
           <SiteNav />
         </header>
 
@@ -67,7 +67,7 @@ export default function HomeView() {
             <Image
               src={headline}
               alt="Showgirl, Singer and Storyteller…"
-              sizes="(min-width: 70rem) min(33.6vw, 34.4rem), (min-width: 48rem) min(38.4vw, 27.2rem), min(73.6vw, 20rem)"
+              sizes="(min-width: 70rem) min(33.6vw, 34.4rem), (min-width: 48rem) clamp(45.6vw, 39.2svh, 52vw), min(73.6vw, 20rem)"
               loading="eager"
             />
           </h1>
@@ -79,7 +79,7 @@ export default function HomeView() {
             src={portrait}
             alt=""
             fetchPriority="high"
-            sizes="(min-width: 70rem) clamp(33.6rem, 42.24vw, 50.7rem), (min-width: 48rem) min(54vw, 33.6rem), min(91.2vw, 28.8rem)"
+            sizes="(min-width: 70rem) clamp(33.6rem, 42.24vw, 50.7rem), (min-width: 48rem) clamp(51vw, 49svh, 64vw), min(91.2vw, 28.8rem)"
           />
         </div>
 
