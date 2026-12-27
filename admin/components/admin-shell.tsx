@@ -6,8 +6,6 @@ import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type {
   BioCoreContent,
-  Gig,
-  LineupPreset,
   MusicLink,
   VideoRow,
 } from "@/backend/types/admin";
@@ -19,32 +17,10 @@ import styles from "@/admin/styles/admin.module.css";
 
 const tabs = ["Dashboard", "Gigs", "Videos", "Music Links", "Bio", "EPK Assets", "Shop"] as const;
 type Tab = (typeof tabs)[number];
-type EditorKind = "gig" | "video";
-
-type GigForm = Pick<
-  Gig,
-  | "event_date"
-  | "id"
-  | "lineup_custom_label"
-  | "lineup_preset"
-  | "location"
-  | "ticket_url"
-  | "time_label"
-  | "title"
->;
+type EditorKind = "video";
+const bandsintownDashboard = "https://artists.bandsintown.com/";
 
 type VideoForm = Pick<VideoRow, "id" | "is_featured" | "title" | "youtube_id" | "youtube_url">;
-
-const emptyGig: GigForm = {
-  id: "",
-  event_date: "",
-  title: "",
-  location: "",
-  lineup_preset: "SOLO",
-  lineup_custom_label: "",
-  time_label: "",
-  ticket_url: "",
-};
 
 const emptyVideo: VideoForm = {
   id: "",
@@ -71,19 +47,6 @@ function snapshotForm(value: unknown) {
   return JSON.stringify(value);
 }
 
-function gigToForm(gig: Gig): GigForm {
-  return {
-    id: gig.id,
-    event_date: gig.event_date,
-    title: gig.title,
-    location: gig.location,
-    lineup_preset: gig.lineup_preset,
-    lineup_custom_label: gig.lineup_custom_label,
-    time_label: gig.time_label,
-    ticket_url: gig.ticket_url,
-  };
-}
-
 function videoToForm(video: VideoRow): VideoForm {
   return {
     id: video.id,
@@ -100,7 +63,6 @@ export default function AdminShell({ username }: { username: string }) {
   const [editor, setEditor] = useState<EditorKind | null>(null);
   const [editorInitialSnapshot, setEditorInitialSnapshot] = useState("");
   const [showDiscardConfirm, setShowDiscardConfirm] = useState(false);
-  const [gigs, setGigs] = useState<Gig[]>([]);
   const [videos, setVideos] = useState<VideoRow[]>([]);
   const [musicLinks, setMusicLinks] = useState<MusicLink[]>([]);
   const [bio, setBio] = useState<BioCoreContent>({
@@ -115,9 +77,7 @@ export default function AdminShell({ username }: { username: string }) {
     pdf: { href: "", downloadName: "" },
     photos: [],
   });
-  const [gigForm, setGigForm] = useState<GigForm>(emptyGig);
   const [videoForm, setVideoForm] = useState<VideoForm>(emptyVideo);
-  const [editingGigId, setEditingGigId] = useState<string | null>(null);
   const [editingVideoId, setEditingVideoId] = useState<string | null>(null);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
@@ -127,17 +87,6 @@ export default function AdminShell({ username }: { username: string }) {
     [videos]
   );
 
-  const nextGig = useMemo(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    return (
-      [...gigs]
-        .filter((gig) => gig.event_date >= today)
-        .sort((a, b) => a.event_date.localeCompare(b.event_date) || a.order_index - b.order_index)[0] ??
-      gigs[0] ??
-      null
-    );
-  }, [gigs]);
-
   const epkReadyCount = useMemo(
     () => epk.photos.filter((photo) => photo.src && photo.alt && photo.download_name).length,
     [epk.photos]
@@ -145,21 +94,18 @@ export default function AdminShell({ username }: { username: string }) {
 
   const editorDirty = useMemo(() => {
     if (!editor) return false;
-    if (editor === "gig") return snapshotForm(gigForm) !== editorInitialSnapshot;
     return snapshotForm(videoForm) !== editorInitialSnapshot;
-  }, [editor, editorInitialSnapshot, gigForm, videoForm]);
+  }, [editor, editorInitialSnapshot, videoForm]);
 
   async function loadAll() {
     setError("");
     try {
-      const [gigRows, videoRows, musicRows, bioValue, epkValue] = await Promise.all([
-        api<Gig[]>("/api/admin/gigs"),
+      const [videoRows, musicRows, bioValue, epkValue] = await Promise.all([
         api<VideoRow[]>("/api/admin/videos"),
         api<MusicLink[]>("/api/admin/music-links"),
         api<BioCoreContent>("/api/admin/bio"),
         api<EpkAssets>("/api/admin/epk-assets"),
       ]);
-      setGigs(sortByOrder(gigRows));
       setVideos(sortByOrder(videoRows));
       setMusicLinks(sortByOrder(musicRows));
       setBio(bioValue);
@@ -198,10 +144,6 @@ export default function AdminShell({ username }: { username: string }) {
     setEditor(null);
     setShowDiscardConfirm(false);
     setEditorInitialSnapshot("");
-    if (kind === "gig") {
-      setGigForm(emptyGig);
-      setEditingGigId(null);
-    }
     if (kind === "video") {
       setVideoForm(emptyVideo);
       setEditingVideoId(null);
@@ -235,15 +177,6 @@ export default function AdminShell({ username }: { username: string }) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [editor, isNavOpen, requestEditorClose, showDiscardConfirm]);
 
-  function openGigEditor(gig?: Gig) {
-    const form = gig ? gigToForm(gig) : { ...emptyGig };
-    setGigForm(form);
-    setEditingGigId(gig?.id ?? null);
-    setEditorInitialSnapshot(snapshotForm(form));
-    setShowDiscardConfirm(false);
-    setEditor("gig");
-  }
-
   function openVideoEditor(video?: VideoRow) {
     const form = video ? videoToForm(video) : { ...emptyVideo };
     setVideoForm(form);
@@ -251,36 +184,6 @@ export default function AdminShell({ username }: { username: string }) {
     setEditorInitialSnapshot(snapshotForm(form));
     setShowDiscardConfirm(false);
     setEditor("video");
-  }
-
-  async function saveGig(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError("");
-    try {
-      const payload = {
-        ...gigForm,
-        lineup_custom_label:
-          gigForm.lineup_preset === "OTHER" ? gigForm.lineup_custom_label : "",
-      };
-      if (editingGigId) {
-        const updated = await api<Gig>(`/api/admin/gigs/${editingGigId}`, {
-          method: "PATCH",
-          body: JSON.stringify(payload),
-        });
-        setGigs((rows) => rows.map((row) => (row.id === editingGigId ? updated : row)));
-        setStatus("Gig updated.");
-      } else {
-        const created = await api<Gig>("/api/admin/gigs", {
-          method: "POST",
-          body: JSON.stringify(payload),
-        });
-        setGigs((rows) => [...rows, created]);
-        setStatus("Gig added.");
-      }
-      finishEditor("gig");
-    } catch (err) {
-      setError((err as Error).message);
-    }
   }
 
   async function saveVideo(event: React.FormEvent<HTMLFormElement>) {
@@ -359,12 +262,11 @@ export default function AdminShell({ username }: { username: string }) {
     }
   }
 
-  async function deleteResource(resource: "gigs" | "videos", id: string) {
+  async function deleteResource(resource: "videos", id: string) {
     if (!window.confirm("Delete this item?")) return;
     setError("");
     try {
       await api(`/api/admin/${resource}/${id}`, { method: "DELETE" });
-      if (resource === "gigs") setGigs((rows) => rows.filter((row) => row.id !== id));
       if (resource === "videos") await loadAll();
       setStatus("Item deleted.");
     } catch (err) {
@@ -373,7 +275,7 @@ export default function AdminShell({ username }: { username: string }) {
   }
 
   async function reorder<T extends { id: string }>(
-    resource: "gigs" | "videos",
+    resource: "videos",
     rows: T[],
     setRows: React.Dispatch<React.SetStateAction<T[]>>,
     index: number,
@@ -388,16 +290,7 @@ export default function AdminShell({ username }: { username: string }) {
     });
   }
 
-  const editorTitle =
-    editor === "gig"
-      ? editingGigId
-        ? "Edit gig"
-        : "Add gig"
-      : editor === "video"
-        ? editingVideoId
-          ? "Edit video"
-          : "Add video"
-        : "";
+  const editorTitle = editingVideoId ? "Edit video" : "Add video";
 
   return (
     <main className={styles.adminPage}>
@@ -481,8 +374,8 @@ export default function AdminShell({ username }: { username: string }) {
             <div className={styles.metricGrid}>
               <button type="button" onClick={() => selectTab("Gigs")}>
                 <span>Gigs</span>
-                <strong>{gigs.length}</strong>
-                <small>{nextGig ? `Next: ${nextGig.event_date}` : "No dates listed"}</small>
+                <strong>Bandsintown</strong>
+                <small>Manage concert dates</small>
               </button>
               <button type="button" onClick={() => selectTab("Videos")}>
                 <span>Videos</span>
@@ -503,9 +396,9 @@ export default function AdminShell({ username }: { username: string }) {
 
             <div className={styles.insightGrid}>
               <article className={styles.insightPanel}>
-                <span>Next gig</span>
-                <strong>{nextGig?.title ?? "No gigs yet"}</strong>
-                <p>{nextGig ? `${nextGig.event_date} - ${nextGig.location}` : "Add a date for the Live page."}</p>
+                <span>Concerts</span>
+                <strong>Bandsintown</strong>
+                <p>Upcoming dates sync to the Live page.</p>
               </article>
               <article className={styles.insightPanel}>
                 <span>Featured video</span>
@@ -515,9 +408,8 @@ export default function AdminShell({ username }: { username: string }) {
               <article className={styles.quickActions}>
                 <span>Quick actions</span>
                 <div>
-                  <button type="button" onClick={() => openGigEditor()}>
-                    <Icon name="plus" />
-                    New gig
+                  <button type="button" onClick={() => selectTab("Gigs")}>
+                    Manage gigs
                   </button>
                   <button type="button" onClick={() => openVideoEditor()}>
                     <Icon name="plus" />
@@ -539,62 +431,11 @@ export default function AdminShell({ username }: { username: string }) {
               <div>
                 <p className={styles.eyebrow}>Public /live</p>
                 <h2>Gigs</h2>
-                <p className={styles.sectionIntro}>Add dates, adjust order, and update ticket details.</p>
+                <p className={styles.sectionIntro}>Manage concert dates and ticket links in Bandsintown. Upcoming shows sync automatically to the Live page.</p>
               </div>
-              <button
-                className={`${styles.secondaryButton} ${styles.buttonWithIcon}`}
-                type="button"
-                onClick={() => openGigEditor()}
-              >
-                <Icon name="plus" />
-                New gig
-              </button>
-            </div>
-            <div className={styles.tableWrap}>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Title</th>
-                    <th>Lineup</th>
-                    <th>Time</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {gigs.length ? (
-                    gigs.map((gig, index) => (
-                      <tr key={gig.id}>
-                        <td data-label="Date">{gig.event_date}</td>
-                        <td data-label="Title">
-                          <strong>{gig.title}</strong>
-                          <span>{gig.location}</span>
-                        </td>
-                        <td data-label="Lineup">
-                          {gig.lineup_preset === "OTHER" ? gig.lineup_custom_label : gig.lineup_preset}
-                        </td>
-                        <td data-label="Time">{gig.time_label}</td>
-                        <td data-label="Actions">
-                          <RowActions
-                            disableDown={index === gigs.length - 1}
-                            disableUp={index === 0}
-                            onDelete={() => void deleteResource("gigs", gig.id)}
-                            onEdit={() => openGigEditor(gig)}
-                            onMoveDown={() => void reorder("gigs", gigs, setGigs, index, 1)}
-                            onMoveUp={() => void reorder("gigs", gigs, setGigs, index, -1)}
-                          />
-                        </td>
-                      </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td className={styles.emptyTableCell} colSpan={5}>
-                        No gigs have been added yet.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
+              <a className={`${styles.primaryButton} ${styles.buttonWithIcon}`} href={bandsintownDashboard} target="_blank" rel="noopener noreferrer">
+                Manage gigs on Bandsintown
+              </a>
             </div>
           </section>
         ) : null}
@@ -748,94 +589,6 @@ export default function AdminShell({ username }: { username: string }) {
                 <Icon name="close" />
               </button>
             </header>
-
-            {editor === "gig" ? (
-              <form className={styles.editPanel} onSubmit={saveGig}>
-                <label>
-                  Date
-                  <input
-                    required
-                    autoFocus
-                    type="date"
-                    value={gigForm.event_date}
-                    onChange={(event) => setGigForm((form) => ({ ...form, event_date: event.target.value }))}
-                  />
-                </label>
-                <label>
-                  Title / venue
-                  <input
-                    required
-                    value={gigForm.title}
-                    onChange={(event) => setGigForm((form) => ({ ...form, title: event.target.value }))}
-                  />
-                </label>
-                <label>
-                  Location
-                  <input
-                    required
-                    value={gigForm.location}
-                    onChange={(event) => setGigForm((form) => ({ ...form, location: event.target.value }))}
-                  />
-                </label>
-                <label>
-                  Lineup
-                  <select
-                    value={gigForm.lineup_preset}
-                    onChange={(event) =>
-                      setGigForm((form) => ({
-                        ...form,
-                        lineup_preset: event.target.value as LineupPreset,
-                      }))
-                    }
-                  >
-                    <option>SOLO</option>
-                    <option>DUO</option>
-                    <option>TRIO</option>
-                    <option>FULL BAND</option>
-                    <option>OTHER</option>
-                  </select>
-                </label>
-                {gigForm.lineup_preset === "OTHER" ? (
-                  <label>
-                    Custom lineup label
-                    <input
-                      required
-                      value={gigForm.lineup_custom_label}
-                      onChange={(event) =>
-                        setGigForm((form) => ({
-                          ...form,
-                          lineup_custom_label: event.target.value,
-                        }))
-                      }
-                    />
-                  </label>
-                ) : null}
-                <label>
-                  Time label
-                  <input
-                    required
-                    value={gigForm.time_label}
-                    onChange={(event) => setGigForm((form) => ({ ...form, time_label: event.target.value }))}
-                  />
-                </label>
-                <label>
-                  Ticket URL
-                  <input
-                    placeholder="Blank shows FREE GIG"
-                    value={gigForm.ticket_url}
-                    onChange={(event) => setGigForm((form) => ({ ...form, ticket_url: event.target.value }))}
-                  />
-                </label>
-                <div className={styles.modalActions}>
-                  <button className={styles.secondaryButton} type="button" onClick={requestEditorClose}>
-                    Cancel
-                  </button>
-                  <button className={styles.primaryButton} type="submit">
-                    Save gig
-                  </button>
-                </div>
-              </form>
-            ) : null}
 
             {editor === "video" ? (
               <form className={styles.editPanel} onSubmit={saveVideo}>

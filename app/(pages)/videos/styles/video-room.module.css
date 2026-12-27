@@ -20,11 +20,6 @@
   z-index: 30;
 }
 
-.page :global(.site-nav) {
-  --site-nav-accent: #c79438;
-  --site-nav-drawer-background: url("/assets/global/images/green-background.webp");
-}
-
 .hero {
   position: relative;
   z-index: 2;

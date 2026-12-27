@@ -62,10 +62,6 @@
   z-index: 1000;
 }
 
-.page :global(.site-nav) {
-  --site-nav-accent: #7b1d29;
-}
-
 .epkHeader {
   width: min(73.6vw, 43.2rem);
   margin: clamp(0.7rem, 1.8vw, 1.4rem) auto clamp(-1rem, -1.5vw, -0.4rem);

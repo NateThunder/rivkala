@@ -151,7 +151,6 @@ export default function MusicPageClient({ musicLinks }: { musicLinks: MusicLink[
   }, { spotify: "", apple: "", bandcamp: "", youtube: "" });
 
   return <section className={styles.musicPage} aria-labelledby="featured-releases-title">
-    <div className={styles.goldFrame} aria-hidden="true" />
     <audio ref={audioRef} preload="metadata" />
     <MusicLamp />
     <Image className={styles.faceCollage} src={faceCollage} alt="" aria-hidden="true" priority />

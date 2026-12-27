@@ -13,55 +13,6 @@
   isolation: isolate;
 }
 
-.musicPage::before,
-.musicPage::after,
-.goldFrame {
-  position: absolute;
-  pointer-events: none;
-}
-
-.musicPage::before,
-.musicPage::after {
-  content: "";
-  inset: 0 0 auto;
-}
-
-.musicPage::before {
-  aspect-ratio: 16 / 9;
-  background: url("/assets/music/images/backgrounds/upper-curtains-1440.webp") center top / 100% auto no-repeat;
-  z-index: 1;
-}
-
-.musicPage::after {
-  height: clamp(3px, 0.4vw, 6px);
-  background: url("/assets/music/images/backgrounds/nav-gold-divider-1440.webp") center / 100% 100% no-repeat;
-  z-index: 2;
-}
-
-.goldFrame {
-  --corner-size: clamp(2.2rem, 8vw, 7.5rem);
-  inset: 0;
-  border: solid transparent;
-  border-width: 0 var(--corner-size) var(--corner-size);
-  border-image: url("/assets/music/images/backgrounds/antique-gold-frame-1440.webp") 0 225 225 stretch repeat;
-  opacity: 0.75;
-}
-
-@media (min-width: 70rem) and (min-resolution: 1.5dppx), (min-width: 90rem) {
-  .musicPage::before {
-    background-image: url("/assets/music/images/backgrounds/upper-curtains.webp");
-  }
-
-  .musicPage::after {
-    background-image: url("/assets/music/images/backgrounds/nav-gold-divider.webp");
-  }
-
-  .goldFrame {
-    border-image-source: url("/assets/music/images/backgrounds/antique-gold-frame.webp");
-    border-image-slice: 0 600 600;
-  }
-}
-
 .inner {
   position: relative;
   z-index: 3;
@@ -80,7 +31,8 @@
   display: block;
   width: min(70.4vw, 52.4rem);
   height: auto;
-  filter: drop-shadow(0 0.7rem 0.65rem rgba(36, 24, 30, 0.2));
+  filter: hue-rotate(155deg) saturate(0.45) brightness(0.84)
+    drop-shadow(0 0.7rem 0.65rem rgba(36, 24, 30, 0.2));
 }
 
 .platformLinks {
