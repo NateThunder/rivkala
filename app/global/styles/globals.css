@@ -37,18 +37,18 @@ body.site-nav-drawer-open {
 }
 
 .site-masthead {
-  padding: 0.85rem 1rem 0;
+  padding: 0.85rem 1rem 0 1.5rem;
 }
 
 @media (48rem <= width < 70rem) {
   .site-masthead {
-    padding: 1.25rem clamp(1.25rem, 3vw, 2.5rem) 0;
+    padding: 1.25rem clamp(1.25rem, 3vw, 2.5rem) 0 1.5rem;
   }
 }
 
 @media (min-width: 70rem) {
   .site-masthead {
-    padding: 0 0.85rem 0 0;
+    padding: 0 0.85rem 0 2rem;
   }
 }
 
@@ -59,17 +59,16 @@ body.site-nav-drawer-open {
   width: 100%;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: clamp(1.4rem, 3vw, 2.75rem);
-  --site-nav-accent: #b9862a;
-  --site-nav-drawer-background: url("/assets/global/images/green-background.webp");
-  --site-nav-drawer-fallback: #4b5038;
+  gap: 0;
+  --site-nav-accent: #f2d9a0;
+  --site-nav-drawer-background: linear-gradient(145deg, rgba(81, 86, 28, 0.96), rgba(39, 38, 35, 0.98));
+  --site-nav-drawer-fallback: #272623;
   --site-nav-menu-icon-closed: url("/assets/global/images/hamburger-sticker.webp");
   --site-nav-menu-icon-open: url("/assets/global/images/x-sticker.webp");
 }
 
 .site-nav__brand {
   position: relative;
-  inset-inline-start: 0.5rem;
   order: 1;
   display: inline-flex;
   /* Size the visible artwork using its native 510 ? 197 proportions. */
@@ -101,9 +100,9 @@ body.site-nav-drawer-open {
 .site-nav__list {
   order: 2;
   display: flex;
-  align-items: flex-start;
-  gap: clamp(0.05rem, 0.35vw, 0.35rem);
-  margin: 0 0 0 auto;
+  align-items: center;
+  gap: clamp(0.25rem, 0.7vw, 0.85rem);
+  margin: 1.2rem 0 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -115,7 +114,8 @@ body.site-nav-drawer-open {
 .site-nav__menu-button {
   order: 3;
   display: none;
-  width: clamp(3rem, 8vw, 3.4rem);
+  width: 3.35rem;
+  height: 3.35rem;
   aspect-ratio: 1;
   flex: 0 0 auto;
   padding: 0;
@@ -161,7 +161,7 @@ body.site-nav-drawer-open {
   position: relative;
   display: inline-flex;
   width: auto;
-  height: clamp(2.35rem, 3.35vw, 3rem);
+  height: clamp(2.5rem, 3.6vw, 3.5rem);
   aspect-ratio: 2.6 / 1;
   align-items: center;
   justify-content: center;
@@ -347,12 +347,16 @@ body.site-nav-drawer-open {
 
 .section-page--music .section-page__bg {
   inset-block-start: 0;
-  background: #011e34 url("/assets/music/images/backgrounds/teal-damask-1100.webp") center top / max(100%, 52rem) auto repeat-y;
+  background:
+    url("/assets/music/images/backgrounds/upper-curtains-1440.webp") center top / 100% auto no-repeat,
+    #011e34 url("/assets/music/images/backgrounds/teal-damask-1100.webp") center top / max(100%, 52rem) auto repeat-y;
 }
 
 @media (min-width: 70rem) and (min-resolution: 1.5dppx), (min-width: 90rem) {
   .section-page--music .section-page__bg {
-    background-image: url("/assets/music/images/backgrounds/teal-damask.webp");
+    background-image:
+      url("/assets/music/images/backgrounds/upper-curtains.webp"),
+      url("/assets/music/images/backgrounds/teal-damask.webp");
   }
 }
 
@@ -383,10 +387,6 @@ body.site-nav-drawer-open {
 }
 
 @media (min-width: 70rem) {
-  .section-page--music .site-nav__list {
-    margin-top: 1.2rem;
-  }
-
   .section-page--music .site-nav__brand {
     margin-bottom: clamp(-7rem, -5.4vw, -3rem);
   }

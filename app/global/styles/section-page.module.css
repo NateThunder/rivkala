@@ -1,0 +1,18 @@
+.goldFrame {
+  --corner-size: clamp(2.2rem, 8vw, 7.5rem);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: solid transparent;
+  border-width: 0 var(--corner-size) var(--corner-size);
+  border-image: url("/assets/music/images/backgrounds/antique-gold-frame-1440.webp") 0 225 225 stretch repeat;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+@media (min-width: 70rem) and (min-resolution: 1.5dppx), (min-width: 90rem) {
+  .goldFrame {
+    border-image-source: url("/assets/music/images/backgrounds/antique-gold-frame.webp");
+    border-image-slice: 0 600 600;
+  }
+}

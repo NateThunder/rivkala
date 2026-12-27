@@ -33,6 +33,7 @@ export type ShopR2Bucket = {
 type ShopEnv = {
   DB?: ShopD1Database;
   MEDIA?: ShopR2Bucket;
+  BANDSINTOWN_API_KEY?: string;
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
   NEXT_PUBLIC_SITE_URL?: string;

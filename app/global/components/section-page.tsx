@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import SiteNav from "@/app/global/components/site-nav";
+import styles from "@/app/global/styles/section-page.module.css";
 
 type SectionPageProps = {
   title: string;
@@ -19,6 +20,7 @@ export default function SectionPage({
       }`}
     >
       <div className="section-page__bg section-page__bg--paper" aria-hidden="true" />
+      {variant === "music" && <div className={styles.goldFrame} aria-hidden="true" />}
 
       <header className="site-masthead section-page__header">
         <SiteNav />

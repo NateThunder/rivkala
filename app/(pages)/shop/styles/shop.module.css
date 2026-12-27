@@ -26,11 +26,6 @@
   z-index: 40;
 }
 
-.shopHeader :global(.site-nav) {
-  --site-nav-accent: var(--shop-red);
-  --site-nav-drawer-background: url("/assets/global/images/green-background.webp");
-}
-
 .kicker {
   margin: 0 0 0.7rem;
   font-family: var(--font-geist-mono), monospace;

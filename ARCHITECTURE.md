@@ -19,6 +19,8 @@
 3. Add the navigation entry and its artwork in `app/global/components/site-nav.tsx`. Test desktop links, the mobile drawer, keyboard dismissal and the active state.
 4. Fetch server data in a Server Component. Pass serialisable props to interactive client components. Keep credentials, database access and payment operations in server-only modules. Client code may import types and pure helpers.
 
+All public headers containing SiteNav use the shared site-masthead class. The homepage navigation spacing, link heights and mobile drawer styles are defined in app/global/styles/globals.css so every route has the same placement. Page-specific headers may reserve space for their content.
+
 ## Media workflow
 
 Store a source such as `app/(pages)/live/assets/images/poster.jpg` beside `poster.webp`. Preserve the original bytes. Resize the derivative for the largest intended display including pixel density. Check transparent edges, colour, typography and grain. Keep vectors and moving media in suitable formats.
@@ -34,3 +36,5 @@ Next.js rewrites serve the optimised file at legacy URLs. Four press photographs
 The dashboard calls `app/api/admin/` through the shared API client. The server checks the session before processing protected requests. Keep HTTP methods compatible with callers. Track reordering uses PATCH and other lists use POST. D1 batches reorders and the local JSON fallback writes once per list. Local content and uploads live under ignored `data/` when bindings are unavailable.
 
 Use a new migration for database changes. Preserve old checkout references when changing order encoding. Verify both shop variants and music purchases with test credentials.
+
+The Live page reads upcoming dates from the Rivkala Bandsintown artist API (ID 15679422). Set the server-side BANDSINTOWN_API_KEY in the runtime environment. Successful responses are saved in site_content and refreshed on demand after 15 minutes; stale upcoming dates remain available during provider outages. Gig admin links to Bandsintown for Artists; existing gig API routes and stored records are retained for compatibility.

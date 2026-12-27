@@ -3,6 +3,7 @@
   z-index: 1;
   color: #17120e;
   isolation: isolate;
+  pointer-events: none;
 }
 
 .artboard {
@@ -22,6 +23,7 @@
   font: 700 var(--featured-heading-size)/1 var(--font-old-standard), serif;
   text-align: center;
   text-transform: uppercase;
+  pointer-events: auto;
 }
 
 .title span {
@@ -62,6 +64,7 @@
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 32cqw;
+  pointer-events: auto;
 }
 
 .artwork {
@@ -73,7 +76,7 @@
 @media (width < 761px) {
   .featuredVideo:not(:first-child) {
     z-index: 3;
-    margin-top: max(-4rem, -12vw);
+    margin-top: max(-5rem, -15vw);
   }
 
   .title {
@@ -118,11 +121,22 @@
 
 @media (min-width: 761px) {
   .featuredVideo:not(:first-child) {
-    margin-top: clamp(-9rem, calc(6rem - 17vw), -2rem);
+    z-index: 3;
+    margin-top: clamp(-7rem, -7vw, -3rem);
   }
 
   .title {
-    margin: 1.5cqw 15% 0 auto;
+    /* Centre the labels over the TV, with a narrow gap above its frame. */
+    left: -7%;
+    margin: 1.5cqw auto -11.5cqw;
+  }
+
+  .title span:first-child {
+    margin-inline-end: 0;
+  }
+
+  .title span:last-child {
+    margin-inline: auto;
   }
 
   .visualCluster {
