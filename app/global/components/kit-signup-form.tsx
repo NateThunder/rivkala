@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import styles from "@/app/(pages)/epk/styles/epk-page.module.css";
+import styles from "@/app/global/styles/kit-signup-form.module.css";
 
 const kitFormUrl = "https://rivkala.kit.com/e3719e3a68";
 const kitScriptUrl = `${kitFormUrl}/index.js`;
@@ -27,9 +27,7 @@ export default function KitSignupForm() {
   return (
     <div className={styles.kitSignup} aria-label="Join Rivkala's mailing list">
       <div ref={embedRef} className={styles.kitEmbed} />
-      <noscript>
-        <a href={kitFormUrl}>Join Rivkala&apos;s mailing list</a>
-      </noscript>
+      <a href={kitFormUrl}>Join Rivkala&apos;s mailing list</a>
     </div>
   );
 }
