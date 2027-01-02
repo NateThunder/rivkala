@@ -19,7 +19,7 @@ import {
 import { epkStatic } from "@/backend/config/defaults";
 import SiteNav from "@/app/global/components/site-nav";
 import styles from "@/app/(pages)/epk/styles/epk-page.module.css";
-import KitSignupForm from "@/app/(pages)/epk/components/kit-signup-form";
+import KitSignupForm from "@/app/global/components/kit-signup-form";
 
 const bodoniModa = Bodoni_Moda({
   variable: "--font-epk-serif",

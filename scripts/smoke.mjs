@@ -15,6 +15,18 @@ for (const path of ["/", "/bio", "/music", "/live", "/videos", "/epk", "/contact
   await expectStatus(path);
 }
 
+const about = await (await expectStatus("/bio", 200, { method: "GET" })).text();
+assert.match(about, /aria-label="Download EPK"/);
+assert.match(about, /href="\/epk#press-photo-grid"/);
+for (const domain of ["notion.online", "open.spotify.com", "ukjazznews.com", "www.jazznorth.org"]) {
+  assert.ok(about.includes('href="https://' + domain + '/'), "Missing About link to " + domain);
+}
+
+assert.equal((await expectStatus("/gallery", 307)).headers.get("location"), "/videos");
+const gallery = await (await expectStatus("/videos", 200, { method: "GET" })).text();
+assert.equal(gallery.match(/aria-haspopup="dialog"/g)?.length, 12, "Expected twelve gallery photos");
+assert.equal(gallery.match(/aria-label="Play /g)?.length, 8, "Expected eight gallery play buttons");
+
 const paths = [...new Set(assets.flatMap(name => [
   "/" + name,
   "/" + name.split("/").map(encodeURIComponent).join("/").replaceAll("(", "%28").replaceAll(")", "%29"),

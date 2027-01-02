@@ -1,0 +1,115 @@
+.kitSignup {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(255, 249, 235, 0.32);
+}
+
+.kitEmbed:has(form) + a {
+  display: none;
+}
+
+.kitSignup > a {
+  color: var(--cream);
+}
+
+.kitEmbed {
+  width: 100%;
+  min-height: 10rem;
+}
+
+.kitEmbed :global(.formkit-form[data-uid="e3719e3a68"]) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--cream) !important;
+  font-family: var(--font-epk-typewriter), "Courier New", monospace !important;
+}
+
+.kitEmbed :global(.formkit-form[data-uid="e3719e3a68"] [data-style="full"]) {
+  display: block !important;
+}
+
+.kitEmbed :global(.formkit-background) {
+  display: none !important;
+}
+
+.kitEmbed :global(.formkit-column) {
+  padding: 0 !important;
+}
+
+.kitEmbed :global(.formkit-header) {
+  display: none !important;
+}
+
+.kitEmbed :global(.formkit-fields) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.kitEmbed :global(.formkit-field) {
+  margin: 0 !important;
+}
+
+.kitEmbed :global(.formkit-field:nth-child(3)) {
+  display: none !important;
+}
+
+.kitEmbed :global(.formkit-input) {
+  min-height: 2.9rem;
+  padding: 0.75rem !important;
+  border: 1px solid rgba(255, 249, 235, 0.72) !important;
+  background: rgba(255, 249, 235, 0.96) !important;
+  color: var(--burgundy-dark) !important;
+  font: 700 0.75rem/1.2 var(--font-epk-typewriter), "Courier New", monospace !important;
+}
+
+.kitEmbed :global(.formkit-input:focus) {
+  border-color: var(--cream) !important;
+  outline: 2px solid var(--cream) !important;
+  outline-offset: 2px;
+}
+
+.kitEmbed :global(.formkit-submit) {
+  grid-column: 1 / -1;
+  width: 100% !important;
+  min-height: 2.9rem;
+  margin: 0 !important;
+  border: 1px solid var(--cream) !important;
+  border-radius: 0 !important;
+  background: var(--cream) !important;
+  color: var(--burgundy-dark) !important;
+  font: 700 0.7rem/1 var(--font-epk-typewriter), "Courier New", monospace !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kitEmbed :global(.formkit-submit > span) {
+  padding: 0.85rem 1rem !important;
+}
+
+.kitEmbed :global(.formkit-disclaimer) {
+  margin: 0.75rem 0 0 !important;
+  color: rgba(255, 249, 235, 0.72) !important;
+  font-size: 0.65rem !important;
+}
+
+.kitEmbed :global(.formkit-powered-by-convertkit-container) {
+  display: none !important;
+}
+
+@media (max-width: 420px) {
+  .kitEmbed :global(.formkit-fields) {
+    grid-template-columns: 1fr;
+  }
+
+  .kitEmbed :global(.formkit-submit) {
+    grid-column: auto;
+  }
+}

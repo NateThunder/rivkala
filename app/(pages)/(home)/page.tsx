@@ -7,14 +7,7 @@ import Image from "next/image";
 import "@/app/(pages)/(home)/styles/home.css";
 import portrait from "@/app/(pages)/(home)/assets/images/hero-portrait.webp";
 import headline from "@/app/(pages)/(home)/assets/images/home-headline.webp";
-import zebraTexture from "@/app/(pages)/(home)/assets/images/individual-assets/image5.webp";
-import denimTexture from "@/app/(pages)/(home)/assets/images/individual-assets/image6.webp";
-import youthTexture from "@/app/(pages)/(home)/assets/images/individual-assets/image7.webp";
-import leopardTexture from "@/app/(pages)/(home)/assets/images/individual-assets/image8.webp";
-import promsLogo from "@/app/(pages)/(home)/assets/images/individual-assets/image9.webp";
-import isclLogo from "@/app/(pages)/(home)/assets/images/individual-assets/image10.webp";
-import youthLogo from "@/app/(pages)/(home)/assets/images/individual-assets/image11.webp";
-import northernLiveLogo from "@/app/(pages)/(home)/assets/images/individual-assets/image12.webp";
+import { accolades } from "@/app/global/accolades";
 import theatreFrame from "@/app/(pages)/(home)/assets/images/stage-frame.webp";
 import FeaturedReleases from "@/app/(pages)/(home)/components/featured-releases";
 import FeaturedVideo from "@/app/(pages)/(home)/components/featured-video";
@@ -24,33 +17,6 @@ import StageCurtain from "./components/stage-curtain";
 import curtainArt from "./assets/images/stage-curtain.webp";
 import SiteNav from "@/app/global/components/site-nav";
 import { defaultBioCore } from "@/backend/config/defaults";
-
-const accolades = [
-  {
-    className: "home__accolade--northern",
-    texture: zebraTexture,
-    logo: northernLiveLogo,
-    alt: "Northern Live",
-  },
-  {
-    className: "home__accolade--youth",
-    texture: youthTexture,
-    logo: youthLogo,
-    alt: "Youth Music Awards 2025",
-  },
-  {
-    className: "home__accolade--iscl",
-    texture: denimTexture,
-    logo: isclLogo,
-    alt: "International Songwriting Competition 2025 finalist",
-  },
-  {
-    className: "home__accolade--proms",
-    texture: leopardTexture,
-    logo: promsLogo,
-    alt: "BBC Proms",
-  },
-];
 
 export const dynamic = "force-dynamic";
 
@@ -84,8 +50,8 @@ export default function HomeView() {
         </div>
 
         <HomeAccolades>
-          {accolades.map(({ className, texture, logo, alt }) => (
-            <div className={`home__accolade ${className}`} key={alt}>
+          {Object.entries(accolades).map(([name, { texture, logo, alt }]) => (
+            <div className={`home__accolade home__accolade--${name}`} key={alt}>
               <Image className="home__accolade-texture" src={texture} alt="" fill sizes="(min-width: 48rem) 15vw, min(28vw, 9rem)" />
               <Image className="home__accolade-logo" src={logo} alt={alt} sizes="(min-width: 48rem) 17vw, min(31vw, 10.1rem)" />
             </div>
