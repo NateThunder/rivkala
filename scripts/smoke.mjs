@@ -26,6 +26,14 @@ assert.equal((await expectStatus("/gallery", 307)).headers.get("location"), "/vi
 const gallery = await (await expectStatus("/videos", 200, { method: "GET" })).text();
 assert.equal(gallery.match(/aria-haspopup="dialog"/g)?.length, 12, "Expected twelve gallery photos");
 assert.equal(gallery.match(/aria-label="Play /g)?.length, 8, "Expected eight gallery play buttons");
+const frames = [...gallery.matchAll(/<button [^>]*aria-label="(?:View|Play) [^>]*><img [^>]*?src="([^"]+)"/g)];
+assert.equal(frames.length, 20, "Expected an image in every gallery frame");
+for (const [, src] of frames) {
+  const url = new URL(src, base);
+  const image = url.searchParams.get("url") ?? url.pathname;
+  assert.match(image, /^\/assets\/.+\.webp$/, "Gallery images must use published files");
+  assert.equal((await expectStatus(image)).headers.get("content-type"), "image/webp");
+}
 
 const paths = [...new Set(assets.flatMap(name => [
   "/" + name,

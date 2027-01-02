@@ -1,3 +1,6 @@
+import { publicAssetPath } from "@/scripts/asset-path";
+import assets from "@/scripts/assets.json";
+
 export type GalleryItem = {
   slot: number;
   caption: string;
@@ -5,8 +8,14 @@ export type GalleryItem = {
   videoId?: string;
 };
 
+const manifest: Record<string, string> = assets;
+
 function frame(slot: number, caption: string, videoId?: string): GalleryItem {
-  return { slot, caption, image: `/Gallery/frame-${slot}.webp`, videoId };
+  // Netlify's image optimizer needs the published file, including shared EPK photos.
+  const source = manifest[`Gallery/frame-${slot}.webp`];
+  if (!source) throw new Error(`Missing gallery asset for frame ${slot}`);
+  const image = publicAssetPath(source).replace(/\.(png|jpe?g)$/, ".webp");
+  return { slot, caption, image, videoId };
 }
 
 export const galleryDefaults = [
